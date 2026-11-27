@@ -203,6 +203,8 @@ Two things surprised me here:
 
 ## Why IdentityFile none
 
+{{< seecode src="diagrams/ssh-fail-closed.html" title="When the vault is locked, gen.sh exits 1, the Match block is skipped, IdentityFile none offers no key, and authentication fails" ratio="16/9" >}}
+
 The design is meant to fail closed: if Bitwarden is locked, `fnox get` fails,
 `gen.sh` exits 1, ssh skips the Match block, and authentication fails.
 
