@@ -63,18 +63,7 @@ stream, chunks the text, embeds only changed chunks, and stores the vectors
 in the same Postgres. The diagram shows indexing on the left and the two
 query paths on the right.
 
-{{< mermaid >}}
-graph LR
-    C[Collators: TechDocs, ADR, announcements] --> D[Pass-through decorator]
-    D --> K[(Keyword index)]
-    D -. snapshot, background .-> S[Chunk + hash]
-    S -->|changed chunks only| O[Ollama bge-m3]
-    O --> V[(pgvector: semantic_chunks)]
-    A[MCP agent] -->|search.semantic-query| V
-    U[Search page] --> H[Hybrid engine]
-    H --> K
-    H --> V
-{{< /mermaid >}}
+{{< seecode src="diagrams/backstage-semantic-search.html" title="Collators feed a pass-through decorator into the keyword index and, for changed chunks, Ollama and pgvector; the MCP agent and a hybrid engine query them" ratio="16/9" >}}
 
 It shipped in two steps: first an MCP tool for agents only, then, a few days
 later, a hybrid engine for the search page. Both live in one internal
