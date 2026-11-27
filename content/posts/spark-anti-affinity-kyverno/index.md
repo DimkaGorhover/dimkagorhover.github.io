@@ -93,18 +93,7 @@ Kyverno runs as an admission webhook, so it sees that pod before it is
 stored, and a mutation policy can **read the labels from the request and
 write them back into the pod spec** as an anti-affinity rule.
 
-{{< mermaid >}}
-sequenceDiagram
-    participant S as Spark
-    participant A as API server
-    participant K as Kyverno
-    participant C as Scheduler
-    S->>A: create pod, labels spark-app-selector and spark-app-name
-    A->>K: admission request with the pod manifest
-    K-->>A: patch, podAntiAffinity that selects the same labels
-    A->>C: pod stored with the anti-affinity
-    C->>C: prefer a node with no pods of this application
-{{< /mermaid >}}
+{{< seecode src="diagrams/spark-kyverno-admission.html" title="Spark creates a pod, the API server sends it to Kyverno, Kyverno patches in podAntiAffinity, and the scheduler prefers a node without pods of the same application" ratio="16/9" >}}
 
 I dropped the pod templates and moved all of this into one policy. Here it
 is, cut down to the anti-affinity part. The real one also sets node affinity
