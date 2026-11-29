@@ -36,6 +36,12 @@ work here. GitLab.com sends project webhooks from its own cloud, and our
 ArgoCD answered only on an internal hostname. **The webhook had no way to
 reach it.**
 
+The diagram shows the two networks. Every connection that worked was opened
+from inside: the runners poll gitlab.com for jobs, and ArgoCD fetches git
+from it. The webhook was the only one that had to come in.
+
+{{< seecode src="diagrams/argocd-network.html" title="gitlab.com sits on the internet; the runner cluster and the RKE2 cluster sit on the company network. The runner and ArgoCD only open outbound connections to gitlab.com; the native webhook from gitlab.com to the ingress is blocked; the CI job posts to ArgoCD over the internal network" ratio="16/9" >}}
+
 The other options were not better:
 
 - Lowering `timeout.reconciliation` makes every one of the 100 apps poll git
