@@ -20945,11 +20945,22 @@ projects:
   language: Python
 - id: duckdb/duckdb-quack
   url: https://github.com/duckdb/duckdb-quack
+  description: 'Quack: a client-server protocol extension that lets DuckDB act as a network server and client'
   stars: 200
-  topics: []
+  topics:
+  - duckdb
+  - client-server
+  - protocol
+  - remote
+  - database
+  - olap
+  - extension
   categories:
   - OLAP
   language: C++
+  generated:
+  - description
+  - topics
 - id: cxuu/golang-skills
   url: https://github.com/cxuu/golang-skills
   description: AI Agent Skills for idiomatic, production-ready Go code, distilled from Google, Uber, Community
