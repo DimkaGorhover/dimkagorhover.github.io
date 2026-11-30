@@ -6934,6 +6934,16 @@ projects:
   categories:
   - Awesome Lists
   - macOS
+- id: microsoft/SkillOpt
+  url: https://github.com/microsoft/SkillOpt
+  description: SkillOpt is a text-space optimizer that trains reusable natural-language skills for frozen LLM agents through trajectory-driven edits, validation-gated updates, and deployable best_skill.md artifacts.
+  stars: 19443
+  topics:
+  - agent-skills
+  - self-evolving-agents
+  categories:
+  - AI · Agent Skills
+  language: Python
 - id: compiler-explorer/compiler-explorer
   url: https://github.com/compiler-explorer/compiler-explorer
   description: Run compilers interactively from your web browser and interact with the assembly
