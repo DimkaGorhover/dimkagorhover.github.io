@@ -15240,6 +15240,26 @@ projects:
   categories:
   - Other Stars
   language: Go
+- id: chdb-io/chdb
+  url: https://github.com/chdb-io/chdb
+  description: 'chDB is an in-process OLAP SQL Engine 🚀 powered by ClickHouse '
+  stars: 2933
+  topics:
+  - data-science
+  - database
+  - embedded-database
+  - olap
+  - python
+  - sql
+  - chdb
+  - clickhouse
+  - clickhouse-database
+  - clickhouse-server
+  categories:
+  - ClickHouse
+  - OLAP
+  - Python
+  language: Python
 - id: FiloSottile/yubikey-agent
   url: https://github.com/FiloSottile/yubikey-agent
   description: yubikey-agent is a seamless ssh-agent for YubiKeys.
@@ -20923,6 +20943,13 @@ projects:
   - AI · MCP Servers
   - Spark
   language: Python
+- id: duckdb/duckdb-quack
+  url: https://github.com/duckdb/duckdb-quack
+  stars: 200
+  topics: []
+  categories:
+  - OLAP
+  language: C++
 - id: cxuu/golang-skills
   url: https://github.com/cxuu/golang-skills
   description: AI Agent Skills for idiomatic, production-ready Go code, distilled from Google, Uber, Community
