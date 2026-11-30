@@ -3,4 +3,4 @@
      so onload lifts the cap and sizes the iframe to the embed body's real height (padding, figure extras included). */ -}}
 <iframe src="{{ .Get "src" | relURL }}?embed=1" title="{{ .Get "title" }}" loading="lazy"
   style="width:100%;{{ printf "aspect-ratio:%s" (.Get "ratio" | default "16/9") | safeCSS }};border:0"
-  onload="const d=this.contentDocument,s=d&&d.querySelector('.sc-svg');if(!s)return;d.head.insertAdjacentHTML('beforeend','<style>.sc-svg{max-height:none}</style>');const fit=()=>{this.style.aspectRatio='auto';this.style.height=d.body.offsetHeight+'px'};fit();const o=new ResizeObserver(fit);o.observe(this);o.observe(d.body)"></iframe>
+  onload="const d=this.contentDocument,s=d&&d.querySelector('.sc-svg');if(!s)return;d.head.insertAdjacentHTML('beforeend','<style>.sc-svg{max-height:none}html,body{overflow:hidden}</style>');const fit=()=>{this.style.aspectRatio='auto';this.style.height=Math.ceil(d.body.getBoundingClientRect().height)+'px'};fit();const o=new ResizeObserver(fit);o.observe(this);o.observe(d.body)"></iframe>
