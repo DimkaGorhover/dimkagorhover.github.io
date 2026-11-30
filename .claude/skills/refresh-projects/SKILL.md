@@ -9,7 +9,9 @@ description: Use when asked to refresh, update or re-fetch the starred projects 
 description, language, archived, stale) into `data/projects.yaml`. Curated
 `categories` are never touched. Records with `gist: true` are fetched as
 gists (stars, description, first file's language, stale from last push). It takes the YAML path as `$1`, so the work
-shards across agents by file.
+shards across agents by file. Fields listed under a record's `generated:`
+(written by the `add-project` skill from an analysis) are kept while GitHub's
+value is empty; a real GitHub value replaces them and leaves the list.
 
 Two health flags, both written as `true` or omitted, both rendered as markers
 on `/awesome`:

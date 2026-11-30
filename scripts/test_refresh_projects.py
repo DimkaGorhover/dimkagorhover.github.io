@@ -81,6 +81,23 @@ def test_merge_clears_fields_github_reports_empty():
     assert "language" not in record
 
 
+def test_merge_keeps_generated_until_github_has_a_value():
+    record = {**make_record(), "description": "generated desc",
+              "topics": ["gen-tag"], "generated": ["description", "topics"]}
+    empty = {**NODE, "description": None, "repositoryTopics": {"nodes": []}}
+    merge(record, empty)
+    assert record["description"] == "generated desc"
+    assert record["topics"] == ["gen-tag"]
+    assert record["generated"] == ["description", "topics"]
+    # GitHub now has a real description: it wins and leaves the marker
+    merge(record, {**empty, "description": "Fast OLAP database"})
+    assert record["description"] == "Fast OLAP database"
+    assert record["generated"] == ["topics"]
+    merge(record, NODE)
+    assert record["topics"] == ["olap", "sql"]
+    assert "generated" not in record
+
+
 def test_fatal_errors_ignores_not_found_only():
     payload = {
         "errors": [

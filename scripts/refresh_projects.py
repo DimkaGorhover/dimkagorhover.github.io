@@ -72,19 +72,27 @@ def gist_node(user: dict | None) -> dict | None:
 def merge(record: dict, node: dict | None) -> bool:
     """Apply one GraphQL node onto a record. When the repo resolves, API values
     win: null description/language clears the field (spec: omitted when GitHub
-    reports none). Only an unresolved repo (node is None) keeps old data."""
+    reports none). Only an unresolved repo (node is None) keeps old data.
+    Fields listed in `generated` (written by add_project.py from an analysis)
+    survive while GitHub's value is empty; a real GitHub value replaces them."""
     if node is None:
         return False
-    for field, value in (
-        ("description", node.get("description")),
-        ("language", (node.get("primaryLanguage") or {}).get("name")),
-    ):
-        if value:
+    api = {
+        "description": node.get("description"),
+        "language": (node.get("primaryLanguage") or {}).get("name"),
+        "topics": [t["topic"]["name"] for t in node["repositoryTopics"]["nodes"]],
+    }
+    generated = [f for f in record.pop("generated", []) if not api.get(f)]
+    for field, value in api.items():
+        if field in generated:
+            continue
+        if value or field == "topics":  # topics is always present, [] when empty
             record[field] = value
         else:
             record.pop(field, None)
+    if generated:
+        record["generated"] = generated
     record["stars"] = node["stargazerCount"]
-    record["topics"] = [t["topic"]["name"] for t in node["repositoryTopics"]["nodes"]]
     if node["isArchived"]:
         record["archived"] = True
     else:

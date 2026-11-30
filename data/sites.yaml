@@ -1,5 +1,6 @@
 # Websites for /awesome — hand-curated, no GitHub metadata, never refreshed.
-# Categories must exist in data/categories.yaml.
+# Categories must exist in data/categories.yaml. Every site has a one-line
+# description and 3-6 kebab-case topics (the add-project skill generates them).
 sites:
 - id: aicodingdictionary.com
   url: https://www.aicodingdictionary.com/

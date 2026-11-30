@@ -49,10 +49,13 @@
     {{- end }}{{ end }}
     {{- range $sites }}{{ if in .categories $cat }}
     <li
-      data-search="{{ printf `%s %s %s site` .id .description (delimit .categories ` `) | lower }}"
+      data-search="{{ printf `%s %s %s %s site` .id .description (delimit (or .topics slice) ` `) (delimit .categories ` `) | lower }}"
     >
       <a href="{{ .url }}" target="_blank" rel="noopener">{{ .id }}</a>
       — {{ .description }} <em>(site)</em>
+      {{- with .topics }}
+      <small>{{ range . }} <code>#{{ . }}</code>{{ end }}</small>
+      {{- end }}
     </li>
     {{- end }}{{ end }}
   </ul>
