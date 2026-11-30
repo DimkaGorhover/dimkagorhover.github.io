@@ -17770,6 +17770,23 @@ projects:
   - Other Stars
   language: Java
   stale: true
+- id: tomasz-tomczyk/crit
+  url: https://github.com/tomasz-tomczyk/crit
+  description: Review AI coding agents' plans, diffs and running apps in the browser. Local-first, works with any agent.
+  stars: 1367
+  topics:
+  - agentic-coding
+  - ai-tools
+  - cli
+  - llm
+  - markdown
+  - code-review
+  - ai-agents
+  - developer-tools
+  categories:
+  - AI · Agent Plugins & Extensions
+  - Go
+  language: Go
 - id: denho/faved
   url: https://github.com/denho/faved
   description: Free open-source bookmark manager with customisable nested tags. Super fast and lightweight. All data is stored locally.
