@@ -13503,6 +13503,17 @@ projects:
   - Tools
   - Rust
   language: TypeScript
+- id: docker/docker-agent
+  url: https://github.com/docker/docker-agent
+  description: AI Agent Builder and Runtime by Docker Engineering
+  stars: 4732
+  topics:
+  - agents
+  - ai
+  categories:
+  - AI · Agent Frameworks & Orchestration
+  - Docker
+  language: Go
 - id: zebbern/claude-code-guide
   url: https://github.com/zebbern/claude-code-guide
   description: Claude Code Guide - Setup, Commands, workflows, agents, skills & tips-n-tricks from beginner to power user!
@@ -13868,6 +13879,21 @@ projects:
   categories:
   - Kafka
   language: TypeScript
+- id: nicobailon/pi-subagents
+  url: https://github.com/nicobailon/pi-subagents
+  description: Pi extension for async subagent delegation with truncation, artifacts, and session sharing
+  stars: 4301
+  topics:
+  - pi-agent
+  - subagents
+  - multi-agent
+  - code-review
+  - typescript
+  categories:
+  - AI · Agent Plugins & Extensions
+  language: TypeScript
+  generated:
+  - topics
 - id: camunda/camunda-bpm-platform
   url: https://github.com/camunda/camunda-bpm-platform
   description: Camunda 7 CE is End of Life (EoL). Please check out Camunda 8 instead (https://github.com/camunda/camunda) or read about Camunda 7 Enterprise End of Life (https://camunda.com/blog/2025/02/camunda-7-enterprise-end-of-life-extension/) – Camunda 7 CE was a flexible framework for workflow and decision automation using BPMN and DMN.
@@ -15532,6 +15558,21 @@ projects:
   categories:
   - Tools
   language: C
+- id: badlogic/pi-skills
+  url: https://github.com/badlogic/pi-skills
+  description: Skills for pi coding agent (compatible with Claude Code and Codex CLI)
+  stars: 2684
+  topics:
+  - pi-agent
+  - claude-code
+  - codex
+  - web-search
+  - transcription
+  categories:
+  - AI · Skill Collections
+  language: JavaScript
+  generated:
+  - topics
 - id: vmihailenco/msgpack
   url: https://github.com/vmihailenco/msgpack
   description: msgpack.org[Go] MessagePack encoding for Golang
@@ -15972,6 +16013,24 @@ projects:
   language: Rust
   archived: true
   stale: true
+- id: jwadow/kiro-gateway
+  url: https://github.com/jwadow/kiro-gateway
+  description: 👻 Proxy API gateway for Kiro IDE & CLI (Amazon Q Developer / AWS CodeWhisperer). Use free Claude models with any client.
+  stars: 2366
+  topics:
+  - ai
+  - anthropic
+  - api-gateway
+  - aws
+  - claude
+  - codewhisperer
+  - fastapi
+  - kiro
+  - llm
+  - openai
+  categories:
+  - AI · Gateways, Proxies & Cost
+  language: Python
 - id: atomix/atomix
   url: https://github.com/atomix/atomix
   description: A Kubernetes toolkit for building distributed applications using cloud native principles
@@ -16285,6 +16344,19 @@ projects:
   categories:
   - Other Stars
   language: Java
+- id: vasturiano/force-graph
+  url: https://github.com/vasturiano/force-graph
+  description: Force-directed graph rendered on HTML5 canvas
+  stars: 2178
+  topics:
+  - force-directed-graph
+  - canvas
+  - d3js
+  - force
+  - simulation
+  categories:
+  - Frontend
+  language: JavaScript
 - id: LeetCode-OpenSource/rxjs-hooks
   url: https://github.com/LeetCode-OpenSource/rxjs-hooks
   description: React hooks for RxJS
@@ -17120,6 +17192,25 @@ projects:
   - Docker
   - Tools
   language: Go
+- id: patrickchugh/terravision
+  url: https://github.com/patrickchugh/terravision
+  description: 'Cloud architecture diagrams in both directions: AI prompt or JSON to diagram, diagram to Terraform via MCP server, and Terraform to diagram via CLI or CI/CD. Using Official AWS, Azure and GCP icons.'
+  stars: 1703
+  topics:
+  - agent-skill
+  - architecture-diagram
+  - cloud-architecture
+  - diagrams-as-code
+  - docs-as-code
+  - drawio
+  - llm-tools
+  - mcp-server
+  - aws
+  - azure
+  categories:
+  - Cloud
+  - Tools
+  language: Python
 - id: emberstack/kubernetes-reflector
   url: https://github.com/emberstack/kubernetes-reflector
   description: Custom Kubernetes controller that can be used to replicate secrets, configmaps and certificates.
@@ -18458,6 +18549,20 @@ projects:
   categories:
   - AI · Assistants & Apps
   language: Swift
+- id: qualisero/awesome-pi-agent
+  url: https://github.com/qualisero/awesome-pi-agent
+  description: Awesome list of add-ons, hooks, tools, skills, and resources for the pi coding agent (pi-mono).
+  stars: 1095
+  topics:
+  - pi
+  - pi-agent
+  - llm
+  - agentic-ai
+  categories:
+  - Awesome Lists
+  - AI · Coding Agents
+  language: JavaScript
+  archived: true
 - id: OneDrive/onedrive-sdk-python
   url: https://github.com/OneDrive/onedrive-sdk-python
   description: 'OneDrive SDK for Python! https://dev.onedrive.com '
@@ -18679,6 +18784,19 @@ projects:
   - Other Stars
   language: Go
   stale: true
+- id: umputun/revdiff
+  url: https://github.com/umputun/revdiff
+  description: TUI for reviewing diffs, files, and documents with inline annotations
+  stars: 975
+  topics:
+  - claude-code
+  - code-review
+  - diff
+  - tui
+  - agentic-workflow
+  categories:
+  - Tools
+  language: Go
 - id: solst-ice/chirp
   url: https://github.com/solst-ice/chirp
   description: Send data with sound
@@ -18801,6 +18919,22 @@ projects:
   - research-papers
   categories:
   - AI · Learning & Prompt Engineering
+- id: cisco-ai-defense/defenseclaw
+  url: https://github.com/cisco-ai-defense/defenseclaw
+  description: Security Governance for Agentic AI
+  stars: 922
+  topics:
+  - ai-agents
+  - governance
+  - audit
+  - guardrails
+  - go
+  - python
+  categories:
+  - Security
+  language: Go
+  generated:
+  - topics
 - id: cybertec-postgresql/pgwatch
   url: https://github.com/cybertec-postgresql/pgwatch
   description: '🔬pgwatch: PostgreSQL metrics monitor/dashboard '
@@ -19900,6 +20034,18 @@ projects:
   - ClickHouse
   - Go
   language: Go
+- id: umputun/cc-thingz
+  url: https://github.com/umputun/cc-thingz
+  description: various things for claude code
+  stars: 504
+  topics:
+  - claude-code
+  - claude-code-plugin
+  - marketplace
+  - plugin
+  categories:
+  - AI · Agent Plugins & Extensions
+  language: Shell
 - id: uudashr/gocognit
   url: https://github.com/uudashr/gocognit
   description: Calculates cognitive complexities of functions (and methods) in Go source code. (Golang cognitive complexity)
@@ -20832,6 +20978,21 @@ projects:
   categories:
   - Go
   language: Go
+- id: dbachelder/pi-btw
+  url: https://github.com/dbachelder/pi-btw
+  description: Pi coding agent extension adding a /btw side conversation that runs a parallel sub-session while the main agent works
+  stars: 231
+  topics:
+  - pi-agent
+  - coding-agent
+  - extension
+  - typescript
+  categories:
+  - AI · Agent Plugins & Extensions
+  language: TypeScript
+  generated:
+  - description
+  - topics
 - id: wix-incubator/exodus
   url: https://github.com/wix-incubator/exodus
   description: Easily migrate your JVM code from Maven to Bazel
@@ -21517,6 +21678,21 @@ projects:
   - macOS
   - Security
   language: Swift
+- id: sigridjineth/hello-ansible-skills
+  url: https://github.com/sigridjineth/hello-ansible-skills
+  description: 'Ansible automation skills for Claude Code: playbook development, debugging, shell conversion, and interactive workflows.'
+  stars: 99
+  topics:
+  - claude-code
+  - devops
+  - automation
+  - playbooks
+  categories:
+  - AI · Agent Skills
+  - Ansible
+  language: Shell
+  generated:
+  - topics
 - id: bakdata/fluent-kafka-streams-tests
   url: https://github.com/bakdata/fluent-kafka-streams-tests
   description: Fluent Kafka Streams Test with Java
@@ -21720,6 +21896,21 @@ projects:
   categories:
   - AI · Skill Collections
   language: Shell
+- id: altic-dev/Pilot
+  url: https://github.com/altic-dev/Pilot
+  description: AI Powered A/B Testing Agent
+  stars: 48
+  topics:
+  - ab-testing
+  - posthog
+  - feature-flags
+  - nextjs
+  - claude
+  categories:
+  - AI · Assistants & Apps
+  language: TypeScript
+  generated:
+  - topics
 - id: jimmylee/www-react-postgres
   url: https://github.com/jimmylee/www-react-postgres
   description: '[2022] [OUTDATED] A template for React, Postgres and various Web3 integrations.'
@@ -22150,6 +22341,22 @@ projects:
   - macOS
   - AI · Agent Plugins & Extensions
   language: Swift
+- id: ponomarenkodmytrij-ux/kiro-session-indexer
+  url: https://github.com/ponomarenkodmytrij-ux/kiro-session-indexer
+  description: Per-project semantic search over Kiro IDE/CLI session history. Indexes JSONL transcripts into SQLite, searches via bge-m3 embeddings + FTS5 fallback.
+  stars: 2
+  topics:
+  - kiro
+  - semantic-search
+  - sqlite
+  - embeddings
+  - mcp
+  - go
+  categories:
+  - AI · Memory, Context & RAG
+  language: Go
+  generated:
+  - topics
 - id: DimkaGorhover/leetcode-go
   url: https://github.com/DimkaGorhover/leetcode-go
   stars: 1
