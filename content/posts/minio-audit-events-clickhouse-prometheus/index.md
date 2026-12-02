@@ -47,7 +47,7 @@ archive back into ClickHouse.
 
 {{< seecode src="diagrams/minio-audit-pipeline.html" title="MinIO audit events flow through Vector into ClickHouse, Prometheus and an archive bucket" ratio="16/9" >}}
 
-It ran on Vector 0.58, ClickHouse 24.10 and MinIO RELEASE.2025-03-12.
+It ran on Vector 0.58, ClickHouse 24.9.2 and MinIO RELEASE.2025-03-12.
 Vector came from the official Helm chart as a stateless aggregator:
 **one replica with 2 CPU and 2 GiB of RAM requested** handled the audit
 traffic of all 16 servers (the limits were 4 CPU and 8 GiB).
