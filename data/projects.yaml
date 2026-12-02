@@ -20095,6 +20095,23 @@ projects:
   categories:
   - Other Stars
   language: Go
+- id: carvel-dev/vendir
+  url: https://github.com/carvel-dev/vendir
+  description: Easy way to vendor portions of git repos, github releases, helm charts, docker image contents, etc. declaratively
+  stars: 415
+  topics:
+  - vendor
+  - declarative
+  - git
+  - ytt
+  - sync
+  - carvel
+  - hacktoberfest
+  categories:
+  - Go
+  - Kubernetes
+  - Tools
+  language: Go
 - id: loft-sh/jspolicy
   url: https://github.com/loft-sh/jspolicy
   description: jsPolicy - Easier & Faster Kubernetes Policies using JavaScript or TypeScript
