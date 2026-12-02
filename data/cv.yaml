@@ -306,8 +306,9 @@ experience:
     end: 2019-03
     highlights:
       - >-
-        Designed and implemented a new map-matching algorithm (Hidden Markov
-        Model + Viterbi) for an automotive navigation client.
+        In a short R&D engagement for an automotive navigation client (closed
+        by the client after ~2 months), researched and prototyped a
+        map-matching algorithm (Hidden Markov Model + Viterbi).
       - >-
         Delivered a comparative evaluation of map-matching algorithms and
         refactored the matching pipeline to run multiple algorithms
