@@ -38,7 +38,7 @@ def build_query(batch: list[dict]) -> str:
             " primaryLanguage { name }"
             " defaultBranchRef { target { ... on Commit { committedDate } } }"
             " latestRelease { publishedAt }"
-            " repositoryTopics(first: 10) { nodes { topic { name } } } }"
+            " repositoryTopics(first: 20) { nodes { topic { name } } } }"
         )
     return "query { " + " ".join(parts) + " }"
 

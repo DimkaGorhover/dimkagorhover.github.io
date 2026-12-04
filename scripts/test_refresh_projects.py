@@ -113,7 +113,7 @@ def test_build_query_aliases_and_escapes():
     query = build_query([{"id": "a/b"}, {"id": 'we"ird/repo.name'}])
     assert 'r0: repository(owner: "a", name: "b")' in query
     assert json.dumps('we"ird') in query
-    assert "repositoryTopics(first: 10)" in query
+    assert "repositoryTopics(first: 20)" in query
 
 
 def test_gist_query_and_merge():

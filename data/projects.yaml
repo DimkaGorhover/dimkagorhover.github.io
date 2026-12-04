@@ -21829,6 +21829,16 @@ projects:
   - golang
   - grafana
   - grafana-dashboard
+  - lipgloss
+  - metrics
+  - monitoring
+  - observability
+  - prometheus
+  - promql
+  - sre
+  - terminal
+  - terminal-dashboard
+  - tui
   categories:
   - Metrics & Observability
   language: Go
