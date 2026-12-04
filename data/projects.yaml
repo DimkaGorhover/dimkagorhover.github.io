@@ -21814,6 +21814,24 @@ projects:
   - Other Stars
   language: Java
   stale: true
+- id: qf-studio/grom
+  url: https://github.com/qf-studio/grom
+  description: btop-style terminal dashboards for Prometheus & Grafana.
+  stars: 63
+  topics:
+  - btop
+  - bubbletea
+  - charm
+  - cli
+  - dashboard
+  - devtools
+  - go
+  - golang
+  - grafana
+  - grafana-dashboard
+  categories:
+  - Metrics & Observability
+  language: Go
 - id: grafana/alloy-operator
   url: https://github.com/grafana/alloy-operator
   stars: 61
