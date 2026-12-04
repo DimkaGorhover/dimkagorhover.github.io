@@ -16685,6 +16685,25 @@ projects:
   - AI · Agent Plugins & Extensions
   - Awesome Lists
   language: JavaScript
+- id: openchoreo/openchoreo
+  url: https://github.com/openchoreo/openchoreo
+  description: OpenChoreo is an internal developer platform for Kubernetes
+  stars: 1981
+  topics:
+  - developer-platform
+  - internal-developer-platform
+  - ai-agents
+  - ci-cd
+  - cncf
+  - devops
+  - gitops
+  - kubernetes
+  - mcp
+  - observability
+  - platform-engineering
+  categories:
+  - Kubernetes
+  language: Go
 - id: matryer/is
   url: https://github.com/matryer/is
   description: Professional lightweight testing mini-framework for Go.
