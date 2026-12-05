@@ -23,3 +23,11 @@
     });
   })();
 </script>
+<script>
+  // Report clicks on links to other hosts as Umami "outbound" events.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.("a[href]");
+    if (!a || a.host === location.host || !/^https?:$/.test(a.protocol)) return;
+    window.umami?.track("outbound", { url: a.href });
+  });
+</script>

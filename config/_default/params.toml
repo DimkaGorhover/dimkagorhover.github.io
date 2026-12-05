@@ -168,11 +168,12 @@ forgejoDefaultServer = "https://v11.next.forgejo.org"
   # domain = "llama.yoursite.com"
 
 [umamiAnalytics]
-  # websiteid = "ABC12345"
-  # domain = "llama.yoursite.com"
-  # dataDomains = "yoursite.com,yoursite2.com"
-  # scriptName = ""
-  # enableTrackEvent = true
+  websiteid = "ee5d39b6-0c1b-4204-a45f-53a28703ff21"
+  # dataDomains is only applied when domain is set
+  domain = "cloud.umami.is"
+  dataDomains = "dimkagorhover.github.io"
+  # the theme's extra "<type>:view" event duplicates Umami's own pageview
+  enableTrackEvent = false
 
 [selineAnalytics]
   # token = "XXXXXX"
