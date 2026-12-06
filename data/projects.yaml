@@ -14571,6 +14571,22 @@ projects:
   categories:
   - Go
   language: Go
+- id: microsoft/tgrep
+  url: https://github.com/microsoft/tgrep
+  description: Trigram-indexed grep with a client/server architecture for fast regex search in large codebases locally
+  stars: 3551
+  topics:
+  - grep
+  - regex
+  - code-search
+  - trigram
+  - cli
+  categories:
+  - Tools
+  - Rust
+  language: Rust
+  generated:
+  - topics
 - id: aeron-io/simple-binary-encoding
   url: https://github.com/aeron-io/simple-binary-encoding
   description: Simple Binary Encoding (SBE) - High Performance Message Codec
