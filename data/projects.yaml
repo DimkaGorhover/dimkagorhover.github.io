@@ -6131,6 +6131,26 @@ projects:
   categories:
   - Go
   language: Go
+- id: semantic-release/semantic-release
+  url: https://github.com/semantic-release/semantic-release
+  description: 📦🚀 Fully automated version management and package publishing
+  stars: 24217
+  topics:
+  - automation
+  - changelog
+  - package
+  - publish
+  - release
+  - release-workflow
+  - release-automation
+  - semver
+  - semver-release
+  - version
+  - semantic-release
+  - semantic-version
+  categories:
+  - Tools
+  language: JavaScript
 - id: yorukot/superfile
   url: https://github.com/yorukot/superfile
   description: Pretty fancy and modern terminal file manager
