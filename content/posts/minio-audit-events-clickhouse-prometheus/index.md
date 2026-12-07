@@ -1,12 +1,14 @@
 ---
 title: "Analyzing MinIO audit events with Vector, ClickHouse and Prometheus"
 date: 2026-11-27
+lastmod: 2026-12-07
 draft: false
 description: >-
   MinIO's own metrics say how busy a bucket is, not who made the requests.
   Its audit webhook does. One Vector pod turns every audit event from 16
   MinIO servers into a flat row for ClickHouse, a gzipped archive and a few
   Prometheus counters, and Grafana dashboards answer who uses which data.
+  A closing section estimates how much a Parquet archive would save.
 tags: ["minio", "clickhouse", "vector", "prometheus", "audit", "observability"]
 ---
 
@@ -411,6 +413,74 @@ Panels then read it with `sum(requests)` and `quantileMerge(0.95)(p95)`.
 The view only sees new inserts, so older days need one
 `INSERT INTO minio_audit_hourly SELECT ...` with the same query.
 
+## Parquet instead of gzipped JSON
+
+To see how much Parquet would save, I converted two real archive files,
+about 490,000 events each, on my laptop:
+
+| Variant | Size vs today's `json.gz` |
+| --- | --- |
+| Parquet, Snappy (Vector's default) | 119 to 137% |
+| Parquet, ZSTD level 9 | 53 to 64% |
+| `json.gz` without `requestPath` and `timestamp` | 76 to 80% |
+| Parquet ZSTD 9 without `requestPath` and `timestamp` | **35 to 42%** |
+| Same, also without `requestID` | 27 to 32% |
+| Same as the bold row, sorted by `bucket`, `api`, time | 23 to 28% |
+
+The schema saves about as much as the format. `requestPath` and
+`timestamp` take more than a third of the Parquet bytes, and both repeat
+other columns:
+
+- `requestPath` equals `/bucket/object` in all but 0.06% of rows, the
+  `DeleteMultipleObjects` calls, where `object` holds a prefix.
+- `timestamp` equals `unixMillis` to the millisecond in every row. Only
+  the sub-millisecond digits are lost.
+
+`requestID` is random hex, 14% of the bytes, and does not compress. I
+would keep it: it is the only key for deduplication and for finding a
+request in MinIO's logs.
+
+`userAgent` is 18% of the raw JSON but has only about 50 distinct values.
+Parquet stores each value once, so dropping it shrinks the file by 1
+point of today's size, against about 10 points in `json.gz`. I would keep it.
+
+Sorting packs similar rows together and saves another third. Vector
+writes events in arrival order, so sorting needs a daily job, for example
+an `INSERT INTO FUNCTION s3(...)` with `ORDER BY bucket, api, unixMillis`
+that rewrites each day. I would start without it.
+
+Vector writes Parquet to S3 since 0.55, and the official binaries include
+it since 0.56. The archive sink changes in a few lines:
+
+```yaml
+sinks:
+  archive:
+    # ... same as above
+    filename_extension: parquet
+    compression: none
+    batch_encoding:
+      codec: parquet
+      schema_file: /etc/vector/audit.schema
+      schema_mode: relaxed
+      compression: {algorithm: zstd, level: 9}
+```
+
+The top-level `compression` must be `none`; Parquet compresses each
+column itself. A fixed `schema_file` keeps every file readable by the
+same `S3` table. `relaxed` drops fields that are not in the schema, where
+`strict` would fail the whole batch. The `S3` table then reads
+`'Parquet'` instead of `'JSONEachRow', 'gzip'`.
+
+{{< alert >}}
+I did not run this in production. The sizes come from pyarrow, not
+Vector's writer, on two files from one day. Read speed and CPU on
+HDD-backed MinIO, where listing objects is the slow part, are not
+measured. Vector issue
+[#25191](https://github.com/vectordotdev/vector/issues/25191) acks a batch
+as delivered when its encoding fails, so compare daily row counts between
+the archive and ClickHouse before trusting it.
+{{< /alert >}}
+
 ## A note on high availability
 
 One Vector replica is a single point of failure, and I accepted that for
@@ -475,6 +545,7 @@ copies then need deduplication in ClickHouse, for example on
 - [Vector: aws_s3 sink](https://vector.dev/docs/reference/configuration/sinks/aws_s3/)
 - [Vector: log_to_metric transform](https://vector.dev/docs/reference/configuration/transforms/log_to_metric/)
 - [Vector: high availability](https://vector.dev/docs/setup/going-to-prod/high-availability/)
+- [ClickHouse: Parquet format](https://clickhouse.com/docs/interfaces/formats/Parquet)
 - [ClickHouse: S3 table engine](https://clickhouse.com/docs/engines/table-engines/integrations/s3)
 - [ClickHouse: schema design for observability](https://clickhouse.com/docs/use-cases/observability/schema-design)
 - [ClickHouse: selecting data types](https://clickhouse.com/docs/best-practices/select-data-types)
