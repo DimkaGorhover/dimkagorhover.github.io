@@ -18188,6 +18188,20 @@ projects:
   - Other Stars
   language: TypeScript
   stale: true
+- id: seo-skills/seo-audit-skill
+  url: https://github.com/seo-skills/seo-audit-skill
+  description: A comprehensive SEO audit command-line tool with 332 audit rules across 20 categories. Analyze any website for SEO best practices, Core Web Vitals, security headers, structured data, accessibility, and more.
+  stars: 1225
+  topics:
+  - claude
+  - claude-skills
+  - seo
+  - seo-audit
+  - website-audit
+  - seo-audit-skill
+  categories:
+  - AI · Agent Skills
+  language: TypeScript
 - id: tombi-toml/tombi
   url: https://github.com/tombi-toml/tombi
   description: TOML Formatter / Linter / Language Server
