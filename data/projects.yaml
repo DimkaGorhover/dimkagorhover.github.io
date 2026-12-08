@@ -21667,6 +21667,33 @@ projects:
   categories:
   - AI · Gateways, Proxies & Cost
   language: JavaScript
+- id: bartan34/yardmaster
+  url: https://github.com/bartan34/yardmaster
+  description: 'Mission control for the AI coding agents on your machine: live sessions and ports, token usage and plan limits, disk cleanup, agent config, and leaked secrets. Tray app, CLI, and MCP server.'
+  stars: 109
+  topics:
+  - rust-lang
+  - ai-agents
+  - claude-code
+  - cli
+  - codex
+  - cursor
+  - developer-tools
+  - linux
+  - macos
+  - mcp
+  - mcp-server
+  - open-source
+  - opencode
+  - tauri
+  - windows
+  - coding-agents
+  - rust
+  categories:
+  - AI · Coding Agents
+  - Tools
+  - Rust
+  language: Rust
 - id: crumbhole/argocd-vault-replacer
   url: https://github.com/crumbhole/argocd-vault-replacer
   description: An Argo CD plugin to replace placeholders in Kubernetes manifests with secrets stored in Hashicorp Vault.
