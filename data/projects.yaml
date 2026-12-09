@@ -20130,6 +20130,26 @@ projects:
   categories:
   - Go
   language: Go
+- id: LukasNiessen/kubernetes-skill
+  url: https://github.com/LukasNiessen/kubernetes-skill
+  description: Kubernetes Skill for Claude Code and Codex. LLMs hallucinate a lot with K8s - KubeShark fixes this. It eliminates hallucinations and grounds your Kubernetes, Helm etc official best practices.
+  stars: 502
+  topics:
+  - claude-code
+  - claude-skills
+  - codex
+  - codex-skill
+  - devops
+  - helm
+  - k8s
+  - kubernetes
+  - kubernetes-deployment
+  - kubernetes-setup
+  - skills
+  - sre
+  categories:
+  - AI · Agent Skills
+  - Kubernetes
 - id: gitlabform/gitlabform
   url: https://github.com/gitlabform/gitlabform
   description: 🏗 Specialized configuration as a code tool for GitLab
