@@ -1424,8 +1424,8 @@ projects:
   - AI · Document & Web Extraction
   - Tools
   language: Python
-- id: santifer/career-ops
-  url: https://github.com/santifer/career-ops
+- id: career-ops-hq/career-ops
+  url: https://github.com/career-ops-hq/career-ops
   description: 'Open-source AI job search agent and job finder: scan job boards, score each job 1-5 against your CV before you apply, tailor an ATS-friendly resume and cover letter, get interview prep and an application tracker. It helps you fill in each application; you press Submit. Runs locally in Codex, OpenCode and other AI CLIs, or as a Claude Code plugin.'
   stars: 87560
   topics:
@@ -3278,8 +3278,8 @@ projects:
   - awesome-list
   categories:
   - Other Stars
-- id: basecamp/omarchy
-  url: https://github.com/basecamp/omarchy
+- id: omacom/omarchy
+  url: https://github.com/omacom/omarchy
   description: Beautiful, Modern & Opinionated Linux
   stars: 48359
   topics: []
@@ -5170,8 +5170,8 @@ projects:
   categories:
   - Tools
   language: Rust
-- id: Gitlawb/openclaude
-  url: https://github.com/Gitlawb/openclaude
+- id: Twigpine/openclaude
+  url: https://github.com/Twigpine/openclaude
   description: runs anywhere. uses anything
   stars: 34700
   topics:
@@ -5615,8 +5615,8 @@ projects:
   categories:
   - Other Stars
   language: Go
-- id: facebook/rocksdb
-  url: https://github.com/facebook/rocksdb
+- id: meta/rocksdb
+  url: https://github.com/meta/rocksdb
   description: A library that provides an embeddable, persistent key-value store for fast storage.
   stars: 32466
   topics:
@@ -6356,8 +6356,8 @@ projects:
   - claude-cowork-plugin
   categories:
   - AI · Skill Collections
-- id: facebook/zstd
-  url: https://github.com/facebook/zstd
+- id: meta/zstd
+  url: https://github.com/meta/zstd
   description: Zstandard - Fast real-time compression algorithm
   stars: 28554
   topics: []
@@ -7509,8 +7509,8 @@ projects:
   - Databases
   - Full-Text Search
   language: TypeScript
-- id: apernet/hysteria
-  url: https://github.com/apernet/hysteria
+- id: HyNetworks/hysteria
+  url: https://github.com/HyNetworks/hysteria
   description: Hysteria is powerful, lightning-fast, and censorship-resistant open-source proxy software
   stars: 23350
   topics:
@@ -8227,8 +8227,8 @@ projects:
   - Tools
   language: Go
   stale: true
-- id: nexu-io/html-anything
-  url: https://github.com/nexu-io/html-anything
+- id: nexu-io/openmotion
+  url: https://github.com/nexu-io/openmotion
   description: The open-source Claude Motion & CapCut alternative. Turn a reference video into editable motion graphics with your brand kit. Export MP4s for YouTube, YouTube Shorts, Instagram Reels, and TikTok. A full-stack agentic video studio with 300+ Motion.md guides and support for 22 agents, including Claude Code, Codex, DSH, and WorkBuddy.
   stars: 19354
   topics:
@@ -9274,8 +9274,8 @@ projects:
   categories:
   - Databases
   language: C++
-- id: dwarvesf/hidden
-  url: https://github.com/dwarvesf/hidden
+- id: consolelabs/hidden
+  url: https://github.com/consolelabs/hidden
   description: An ultra-light MacOS utility that helps hide menu bar icons
   stars: 15776
   topics:
@@ -11640,8 +11640,8 @@ projects:
   - Other Stars
   language: TypeScript
   stale: true
-- id: hyperdxio/hyperdx
-  url: https://github.com/hyperdxio/hyperdx
+- id: ClickHouse/ClickStack
+  url: https://github.com/ClickHouse/ClickStack
   description: Resolve production issues, fast. An open source observability platform unifying session replays, logs, metrics, traces and errors powered by ClickHouse and OpenTelemetry.
   stars: 10115
   topics:
@@ -12669,8 +12669,8 @@ projects:
   categories:
   - Kubernetes
   language: Go
-- id: lucasgelfond/zerobrew
-  url: https://github.com/lucasgelfond/zerobrew
+- id: zerobrewhq/zerobrew
+  url: https://github.com/zerobrewhq/zerobrew
   description: An up to 10x faster Homebrew client
   stars: 8286
   topics: []
@@ -13054,8 +13054,8 @@ projects:
   categories:
   - Other Stars
   language: Clojure
-- id: GoogleCloudPlatform/kubectl-ai
-  url: https://github.com/GoogleCloudPlatform/kubectl-ai
+- id: gke-labs/kubectl-ai
+  url: https://github.com/gke-labs/kubectl-ai
   description: AI powered Kubernetes Assistant
   stars: 7614
   topics:
@@ -13924,8 +13924,8 @@ projects:
   categories:
   - Go
   language: Go
-- id: anus-dev/ANUS
-  url: https://github.com/anus-dev/ANUS
+- id: janus-sh/Janus
+  url: https://github.com/janus-sh/Janus
   stars: 6563
   topics:
   - ai-agent
@@ -17109,8 +17109,8 @@ projects:
   - Tools
   language: Go
   stale: true
-- id: AdoptOpenJDK/jitwatch
-  url: https://github.com/AdoptOpenJDK/jitwatch
+- id: chriswhocodes/jitwatch
+  url: https://github.com/chriswhocodes/jitwatch
   description: Log analyser / visualiser for Java HotSpot JIT compiler. Inspect inlining decisions, hot methods, bytecode, and assembly. View results in the JavaFX user interface.
   stars: 3312
   topics:
@@ -17316,8 +17316,8 @@ projects:
   categories:
   - Kubernetes
   language: Python
-- id: decodingai-magazine/second-brain-ai-assistant-course
-  url: https://github.com/decodingai-magazine/second-brain-ai-assistant-course
+- id: itsdecodingai/second-brain-ai-assistant-course
+  url: https://github.com/itsdecodingai/second-brain-ai-assistant-course
   description: Learn to build your Second Brain AI assistant with LLMs, agents, RAG, fine-tuning, LLMOps and AI systems techniques.
   stars: 3155
   topics:
@@ -19957,8 +19957,8 @@ projects:
   - Other Stars
   language: CSS
   stale: true
-- id: pyrra-dev/pyrra
-  url: https://github.com/pyrra-dev/pyrra
+- id: prometheus-community/pyrra
+  url: https://github.com/prometheus-community/pyrra
   description: Making SLOs with Prometheus manageable, accessible, and easy to use for everyone!
   stars: 1579
   topics:
@@ -20053,8 +20053,8 @@ projects:
   categories:
   - Spark
   language: Java
-- id: BemiHQ/BemiDB
-  url: https://github.com/BemiHQ/BemiDB
+- id: pgstack-io/pgstack
+  url: https://github.com/pgstack-io/pgstack
   description: Temporary recorded access to PostgreSQL
   stars: 1530
   topics:
@@ -21268,8 +21268,8 @@ projects:
   - Other Stars
   language: TypeScript
   stale: true
-- id: Vrun-design/openflowkit
-  url: https://github.com/Vrun-design/openflowkit
+- id: openflowkit/openflowkit
+  url: https://github.com/openflowkit/openflowkit
   description: Free, open-source diagram canvas. Draw it, write it as code (Mermaid, D2, Structurizr in), ask any AI model or a local one, let Claude Code edit it live over MCP, or map a GitHub repo with every arrow cited to a file and line. MIT, local-first, no account.
   stars: 1045
   topics:
@@ -22007,8 +22007,8 @@ projects:
   language: Java
   archived: true
   stale: true
-- id: Th0rgal/sandboxed.sh
-  url: https://github.com/Th0rgal/sandboxed.sh
+- id: Th0rgal/orb
+  url: https://github.com/Th0rgal/orb
   description: All your AI providers, machines, and agent harnesses in one place. Free & native
   stars: 736
   topics:
@@ -23380,8 +23380,8 @@ projects:
   categories:
   - Other Stars
   language: Go
-- id: cockroachdb/cockroach-operator
-  url: https://github.com/cockroachdb/cockroach-operator
+- id: cockroachdb/cockroach-operator-legacy
+  url: https://github.com/cockroachdb/cockroach-operator-legacy
   description: k8s operator for CRDB
   stars: 319
   topics: []
@@ -24567,8 +24567,8 @@ projects:
   categories:
   - Kubernetes
   language: Go
-- id: sigridjineth/hello-ansible-skills
-  url: https://github.com/sigridjineth/hello-ansible-skills
+- id: realsigridjin/hello-ansible-skills
+  url: https://github.com/realsigridjin/hello-ansible-skills
   description: 'Ansible automation skills for Claude Code: playbook development, debugging, shell conversion, and interactive workflows.'
   stars: 99
   topics:

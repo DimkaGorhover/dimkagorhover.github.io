@@ -41,6 +41,13 @@ def test_merge_applies_api_fields():
     assert record["categories"] == ["OLAP"]  # curation is never touched
 
 
+def test_merge_follows_rename():
+    record = make_record()
+    merge(record, {**NODE, "nameWithOwner": "NewOrg/ClickHouse"})
+    assert record["id"] == "NewOrg/ClickHouse"
+    assert record["url"] == "https://github.com/NewOrg/ClickHouse"
+
+
 def test_merge_sets_and_clears_archived():
     record = make_record()
     merge(record, {**NODE, "isArchived": True})
@@ -114,6 +121,7 @@ def test_build_query_aliases_and_escapes():
     assert 'r0: repository(owner: "a", name: "b")' in query
     assert json.dumps('we"ird') in query
     assert "repositoryTopics(first: 20)" in query
+    assert "nameWithOwner" in query
 
 
 def test_gist_query_and_merge():

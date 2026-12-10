@@ -5,7 +5,8 @@
 # ///
 """Refresh data/projects.yaml with live GitHub metadata via `gh api graphql`.
 
-Updates topics, stars, description, language, archived, stale. Never touches
+Updates topics, stars, description, language, archived, stale, and id/url when
+a repo was renamed or moved (GitHub resolves the old name). Never touches
 categories (curated) — records the API can't resolve keep their old data.
 Records with `gist: true` are gists (id is owner/gist-id), not repos.
 """
@@ -13,6 +14,7 @@ Records with `gist: true` are gists (id is owner/gist-id), not repos.
 import json
 import subprocess
 import sys
+from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -34,7 +36,7 @@ def build_query(batch: list[dict]) -> str:
             continue
         parts.append(
             f"r{i}: repository(owner: {json.dumps(owner)}, name: {json.dumps(name)}) {{"
-            " description stargazerCount isArchived"
+            " nameWithOwner description stargazerCount isArchived"
             " primaryLanguage { name }"
             " defaultBranchRef { target { ... on Commit { committedDate } } }"
             " latestRelease { publishedAt }"
@@ -77,6 +79,9 @@ def merge(record: dict, node: dict | None) -> bool:
     survive while GitHub's value is empty; a real GitHub value replaces them."""
     if node is None:
         return False
+    if name := node.get("nameWithOwner"):  # gists have none
+        record["id"] = name
+        record["url"] = f"https://github.com/{name}"
     api = {
         "description": node.get("description"),
         "language": (node.get("primaryLanguage") or {}).get("name"),
@@ -159,6 +164,9 @@ def main() -> None:
     print(f"updated {len(projects) - len(missing)}/{len(projects)} projects")
     if missing:
         print(f"not found on GitHub ({len(missing)}): {', '.join(missing)}")
+    ids = Counter(p["id"].lower() for p in projects)
+    if twice := [i for i, n in ids.items() if n > 1]:
+        print(f"listed twice after a rename, remove one: {', '.join(twice)}")
 
 
 if __name__ == "__main__":

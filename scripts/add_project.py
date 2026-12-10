@@ -60,6 +60,10 @@ def parse_tags(raw: str | None) -> list[str] | None:
     return tags
 
 
+def find(doc: dict, repo_id: str) -> dict | None:
+    return next((p for p in doc["projects"] if p["id"].lower() == repo_id.lower()), None)
+
+
 def missing() -> None:
     for path, key in ((PROJECTS, "projects"), (SITES, "sites")):
         for p in yaml.safe_load(path.read_text())[key]:
@@ -88,7 +92,7 @@ def main() -> None:
     # shortcut: unlocked read-append-write — concurrent runs silently drop a
     # record. Run one at a time; add flock if this ever needs to be parallel.
     doc = yaml.safe_load(PROJECTS.read_text())
-    existing = next((p for p in doc["projects"] if p["id"].lower() == repo_id.lower()), None)
+    existing = find(doc, repo_id)
 
     if args.set:
         if not existing:
@@ -117,6 +121,8 @@ def main() -> None:
         record["gist"] = True
     if not merge(record, fetch([record]).get("r0")):
         sys.exit(f"{repo_id} not found on GitHub")
+    if existing := find(doc, record["id"]):  # repo_id was an old name
+        sys.exit(f"{repo_id} is now {record['id']}, already listed under {existing['categories']}")
     apply_generated(record, description, tags)
 
     doc["projects"].append({k: record[k] for k in ORDER if k in record})
