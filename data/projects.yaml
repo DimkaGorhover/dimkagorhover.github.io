@@ -7509,6 +7509,16 @@ projects:
   - Databases
   - Full-Text Search
   language: TypeScript
+- id: GoogleContainerTools/distroless
+  url: https://github.com/GoogleContainerTools/distroless
+  description: '🥑  Language focused docker images, minus the operating system.  '
+  stars: 23350
+  topics:
+  - docker
+  - bazel
+  categories:
+  - Other Stars
+  language: Starlark
 - id: HyNetworks/hysteria
   url: https://github.com/HyNetworks/hysteria
   description: Hysteria is powerful, lightning-fast, and censorship-resistant open-source proxy software
@@ -7528,16 +7538,6 @@ projects:
   categories:
   - Go
   language: Go
-- id: GoogleContainerTools/distroless
-  url: https://github.com/GoogleContainerTools/distroless
-  description: '🥑  Language focused docker images, minus the operating system.  '
-  stars: 23350
-  topics:
-  - docker
-  - bazel
-  categories:
-  - Other Stars
-  language: Starlark
 - id: ovity/octotree
   url: https://github.com/ovity/octotree
   description: GitHub on steroids
@@ -11388,6 +11388,21 @@ projects:
   categories:
   - Kubernetes
   language: Go
+- id: HeyPuter/everything
+  url: https://github.com/HeyPuter/everything
+  description: We're rebuilding and open-sourcing the world’s software from scratch.
+  stars: 10723
+  topics:
+  - adobe
+  - office
+  - photoshop
+  - cad
+  - spreadsheet
+  - saas
+  - microsoft
+  categories:
+  - Tools
+  language: JavaScript
 - id: yugabyte/yugabyte-db
   url: https://github.com/yugabyte/yugabyte-db
   description: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
