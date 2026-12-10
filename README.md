@@ -74,11 +74,6 @@ Run the script tests:
 uv run --with pytest --with pyyaml pytest scripts/
 ```
 
-`scripts/migrate_readme.py` was the one-shot import from the original
-`my-awesome-list` README and must not be rerun — it would discard the
-API-enriched topics and exact star counts that `refresh_projects.py` since
-added.
-
 ## Colors / theming
 
 The color scheme is set in `config/_default/params.toml`:
