@@ -14,6 +14,7 @@ Records with `gist: true` are gists (id is owner/gist-id), not repos.
 import json
 import subprocess
 import sys
+import time
 from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
@@ -21,6 +22,7 @@ from pathlib import Path
 import yaml
 
 BATCH = 50
+ATTEMPTS = 3
 STALE_AFTER = timedelta(days=365)
 
 
@@ -117,27 +119,44 @@ def fatal_errors(payload: dict) -> list[dict]:
     return [e for e in (payload.get("errors") or []) if e.get("type") != "NOT_FOUND"]
 
 
-def fetch(batch: list[dict]) -> dict:
+def query_github(batch: list[dict]) -> dict:
+    """One GraphQL call; raises RuntimeError when the response is unusable."""
     # gh exits non-zero when any alias 404s, but still returns partial data,
     # so the exit code alone can't distinguish "deleted repo" from "API down" —
     # classify via the errors array instead.
-    proc = subprocess.run(
-        ["gh", "api", "graphql", "-f", f"query={build_query(batch)}"],
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
+    try:
+        proc = subprocess.run(
+            ["gh", "api", "graphql", "-f", f"query={build_query(batch)}"],
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+    except subprocess.TimeoutExpired as e:
+        raise RuntimeError("gh api graphql timed out") from e
     try:
         payload = json.loads(proc.stdout)
-    except json.JSONDecodeError:
-        sys.exit(
+    except json.JSONDecodeError as e:
+        raise RuntimeError(
             f"gh api graphql produced no JSON (exit {proc.returncode}): {proc.stderr[:500]}"
-        )
+        ) from e
     if fatal := fatal_errors(payload):
-        sys.exit(f"aborting, GraphQL errors: {fatal[:3]}")
+        raise RuntimeError(f"GraphQL errors: {fatal[:3]}")
     data = payload.get("data")
     if data is None:
-        sys.exit(f"no data in response (exit {proc.returncode}): {proc.stderr[:500]}")
+        raise RuntimeError(f"no data in response (exit {proc.returncode}): {proc.stderr[:500]}")
+    return data
+
+
+def fetch(batch: list[dict]) -> dict:
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            data = query_github(batch)
+            break
+        except RuntimeError as e:
+            if attempt == ATTEMPTS:
+                sys.exit(f"aborting after {ATTEMPTS} attempts: {e}")
+            print(f"retrying: {e}", file=sys.stderr)
+            time.sleep(5 * attempt)
     for i, project in enumerate(batch):
         if project.get("gist"):
             data[f"r{i}"] = gist_node(data.get(f"r{i}"))

@@ -1,7 +1,11 @@
 import json
+import subprocess
 from datetime import date, timedelta
 
-from refresh_projects import build_query, fatal_errors, gist_node, merge
+import pytest
+
+import refresh_projects
+from refresh_projects import build_query, fatal_errors, fetch, gist_node, merge
 
 TODAY = date.today().isoformat()
 TWO_YEARS_AGO = (date.today() - timedelta(days=730)).isoformat()
@@ -136,3 +140,24 @@ def test_gist_query_and_merge():
     assert (gist["stars"], gist["language"], gist["topics"]) == (7, "Markdown", [])
     assert gist["stale"] is True and "archived" not in gist
     assert gist_node({"gist": None}) is None and gist_node(None) is None
+
+
+def test_fetch_retries_then_gives_up(monkeypatch):
+    ok = subprocess.CompletedProcess([], 0, '{"data": {"r0": null}}', "")
+    bad = subprocess.CompletedProcess([], 1, "<html>502</html>", "HTTP 502")
+    replies = []
+
+    def run(*args, **kwargs):
+        reply = replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+
+    monkeypatch.setattr(refresh_projects.subprocess, "run", run)
+    monkeypatch.setattr(refresh_projects.time, "sleep", lambda _: None)
+
+    replies[:] = [bad, subprocess.TimeoutExpired("gh", 60), ok]
+    assert fetch([{"id": "a/b"}]) == {"r0": None}
+    replies[:] = [bad, bad, bad]
+    with pytest.raises(SystemExit):
+        fetch([{"id": "a/b"}])
