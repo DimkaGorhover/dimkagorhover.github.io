@@ -35,9 +35,7 @@
   <h2 id="{{ anchorize $cat }}">{{ $cat }}</h2>
   <ul>
     {{- range $doc.projects }}{{ if in .categories $cat }}
-    <li
-      data-search="{{ printf `%s %s %s %s %s%s%s` .id (or .description ``) (delimit .topics ` `) (or .language ``) (delimit .categories ` `) (cond .archived ` archived` ``) (cond .stale ` stale` ``) | lower }}"
-    >
+    <li>
       <a href="{{ .url }}" target="_blank" rel="noopener">
         {{- if or .stale .archived }}<s>{{ .id }}</s>{{ else }}{{ .id }}{{ end -}}
       </a>
@@ -52,9 +50,7 @@
     </li>
     {{- end }}{{ end }}
     {{- range $sites }}{{ if in .categories $cat }}
-    <li
-      data-search="{{ printf `%s %s %s %s site` .id .description (delimit (or .topics slice) ` `) (delimit .categories ` `) | lower }}"
-    >
+    <li>
       <a href="{{ .url }}" target="_blank" rel="noopener">{{ .id }}</a>
       — {{ .description }} <em>(site)</em>
       {{- with .topics }}
@@ -70,15 +66,21 @@
   (function () {
     const input = document.getElementById("project-filter");
     const count = document.getElementById("project-filter-count");
-    const items = Array.from(document.querySelectorAll("li[data-search]"));
     const sections = Array.from(
       document.querySelectorAll("section.project-category"),
     );
+    const items = sections.flatMap((section) => {
+      const category = section.querySelector("h2").textContent;
+      return Array.from(section.querySelectorAll("li"), (li) => ({
+        li,
+        text: (category + " " + li.textContent).toLowerCase(),
+      }));
+    });
     input.addEventListener("input", function () {
       const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
       let visible = 0;
-      for (const li of items) {
-        const show = terms.every((t) => li.dataset.search.includes(t));
+      for (const { li, text } of items) {
+        const show = terms.every((t) => text.includes(t));
         li.hidden = !show;
         if (show) visible++;
       }
