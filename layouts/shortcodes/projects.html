@@ -3,8 +3,12 @@
 {{- $cats := hugo.Data.categories.categories -}}
 {{- $placements := 0 -}}
 {{- $sites := hugo.Data.sites.sites -}}
-{{- range $doc.projects }}{{ $placements = add $placements (len .categories) }}{{ end -}}
-{{- range $sites }}{{ $placements = add $placements (len .categories) }}{{ end -}}
+{{- range $entries := slice $doc.projects $sites }}{{ range $entry := $entries }}
+  {{- $placements = add $placements (len .categories) }}
+  {{- range .categories }}{{ if not (in $cats .) }}
+    {{- errorf "%s: category %q is not in data/categories.yaml" $entry.id . }}
+  {{- end }}{{ end }}
+{{- end }}{{ end -}}
 
 <p>
   {{ lang.FormatNumber 0 (len $doc.projects) }} unique projects ·
