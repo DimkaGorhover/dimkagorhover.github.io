@@ -16,6 +16,7 @@ import subprocess
 import sys
 import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -23,6 +24,7 @@ import yaml
 
 BATCH = 50
 ATTEMPTS = 3
+WORKERS = 4
 STALE_AFTER = timedelta(days=365)
 
 
@@ -168,13 +170,13 @@ def main() -> None:
     doc = yaml.safe_load(path.read_text())
     projects = doc["projects"]
     missing: list[str] = []
-    for start in range(0, len(projects), BATCH):
-        batch = projects[start : start + BATCH]
-        data = fetch(batch)
-        for i, record in enumerate(batch):
-            if not merge(record, data.get(f"r{i}")):
-                missing.append(record["id"])
-        print(f"{min(start + BATCH, len(projects))}/{len(projects)}", file=sys.stderr)
+    batches = [projects[i : i + BATCH] for i in range(0, len(projects), BATCH)]
+    with ThreadPoolExecutor(WORKERS) as pool:
+        for n, (batch, data) in enumerate(zip(batches, pool.map(fetch, batches)), 1):
+            for i, record in enumerate(batch):
+                if not merge(record, data.get(f"r{i}")):
+                    missing.append(record["id"])
+            print(f"batch {n}/{len(batches)}", file=sys.stderr)
     projects.sort(key=lambda p: (-p["stars"], p["id"].lower()))
     doc["collected_at"] = date.today().isoformat()
     path.write_text(
