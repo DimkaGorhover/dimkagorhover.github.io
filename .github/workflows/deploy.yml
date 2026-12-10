@@ -32,6 +32,12 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Test scripts
+        run: uv run --with pytest --with pyyaml pytest scripts/
+
       - name: Configure Pages
         id: pages
         uses: actions/configure-pages@v5
