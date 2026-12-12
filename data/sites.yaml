@@ -7,3 +7,25 @@ sites:
   description: Plain-language definitions of AI coding terms (tokens, context windows, agents, handoffs) wired into an explorable 3D graph. From aihero.dev.
   categories:
   - AI · Learning & Prompt Engineering
+- id: andrentfs.github.io/kubernetes-visual
+  url: https://andrentfs.github.io/kubernetes-visual/
+  description: Interactive visual course with animated diagrams, a simulated kubectl terminal and study tracks for CKA, CKAD and CKS exams.
+  topics:
+  - visualization
+  - kubectl
+  - cka
+  - ckad
+  - certification
+  categories:
+  - Education
+  - Kubernetes
+- id: byte-sized-algorithms.vercel.app
+  url: https://byte-sized-algorithms.vercel.app/
+  description: Interactive data structures and algorithms course with lessons, practice problems, cheatsheets and progress tracking.
+  topics:
+  - algorithms
+  - data-structures
+  - interactive
+  - course
+  categories:
+  - Education
