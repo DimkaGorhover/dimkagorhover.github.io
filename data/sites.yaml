@@ -29,3 +29,14 @@ sites:
   - course
   categories:
   - Education
+- id: samwho.dev
+  url: https://samwho.dev/
+  description: Sam Rose's interactive visual essays on software topics such as hashing, Bloom filters and memory allocation.
+  topics:
+  - visualization
+  - interactive
+  - algorithms
+  - computer-science
+  - programming
+  categories:
+  - Education
