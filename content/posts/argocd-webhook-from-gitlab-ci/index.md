@@ -5,23 +5,23 @@ draft: false
 description: >-
   GitLab.com webhooks can't reach an ArgoCD that lives on an internal network,
   so every push waited up to five minutes for the next reconcile. A CI job on
-  an in-network runner sends ArgoCD a minimal GitLab push payload instead, and
+  an in-cluster runner sends ArgoCD a minimal GitLab push payload instead, and
   apps sync within seconds.
 tags: ["argocd", "gitlab", "gitops", "kubernetes", "ci"]
 ---
 
 **TL;DR:** GitLab.com can't send a webhook to an ArgoCD that only exists on
-the internal network. A small CI job on a self-hosted runner, which can reach
-ArgoCD, posts a fake GitLab push event to ArgoCD's `/api/webhook`, and the
+the internal network. A small CI job on a self-hosted runner in the same
+cluster posts a fake GitLab push event to ArgoCD's `/api/webhook`, and the
 apps refresh within seconds instead of up to five minutes.
 
 ## Background
 
 I was the team lead of a data platform team at a large retail group. We ran a
-40-node bare-metal RKE2 cluster, and everything on it was deployed by ArgoCD
-from one GitOps repository: 66 Helm charts and about 100 applications, all
-with auto-sync on. The repository lived on GitLab SaaS (gitlab.com). ArgoCD
-and the GitLab runners lived on the company network.
+Kubernetes cluster, and everything on it was deployed by ArgoCD from one
+GitOps repository: 66 Helm charts and about 100 applications, all with
+auto-sync on. The repository lived on GitLab SaaS (gitlab.com). ArgoCD
+and the GitLab runners ran in that cluster, on the company network.
 
 ## Issue
 
@@ -36,11 +36,11 @@ work here. GitLab.com sends project webhooks from its own cloud, and our
 ArgoCD answered only on an internal hostname. **The webhook had no way to
 reach it.**
 
-The diagram shows the two networks. Every connection that worked was opened
-from inside: the runners poll gitlab.com for jobs, and ArgoCD fetches git
-from it. The webhook was the only one that had to come in.
+The diagram shows the two sides: the internet and the cluster. Every
+connection that worked was opened from inside: the runners poll gitlab.com
+for jobs, and ArgoCD fetches git from it. The webhook was the only one that had to come in.
 
-{{< seecode src="diagrams/argocd-network.html" title="gitlab.com sits on the internet; the runner cluster and the RKE2 cluster sit on the company network. The runner and ArgoCD only open outbound connections to gitlab.com; the native webhook from gitlab.com to the ingress is blocked; the CI job posts to ArgoCD over the internal network" ratio="16/9" >}}
+{{< seecode src="diagrams/argocd-network.html" title="gitlab.com sits on the internet; the GitLab runner and ArgoCD run in one Kubernetes cluster on the company network. The runner and ArgoCD only open outbound connections to gitlab.com; the native webhook from gitlab.com to argocd-server is blocked; the CI job posts to argocd-server over HTTPS inside the cluster" ratio="16/9" >}}
 
 The other options were not better:
 
@@ -55,13 +55,13 @@ The other options were not better:
 ## The fix: let CI send the webhook
 
 Something that can reach ArgoCD already runs on every push: the CI pipeline.
-Our self-hosted runners sit on the same network as ArgoCD. So instead of
-GitLab.com calling ArgoCD, a CI job on a runner calls it, with a body shaped
-like a GitLab push event.
+Our self-hosted runners run in the same cluster as ArgoCD. So instead of
+GitLab.com calling ArgoCD, a CI job on a runner calls the `argocd-server`
+Service directly, with a body shaped like a GitLab push event.
 
 The diagram shows the path from a push to a synced app.
 
-{{< seecode src="diagrams/argocd-ci-webhook.html" title="A push to gitlab.com starts a pipeline; a job on an in-network runner posts a push payload to ArgoCD's /api/webhook; ArgoCD refreshes the matching apps and auto-sync deploys them" ratio="16/9" >}}
+{{< seecode src="diagrams/argocd-ci-webhook.html" title="A push to gitlab.com starts a pipeline; a job on an in-cluster runner posts a push payload to ArgoCD's /api/webhook; ArgoCD refreshes the matching apps and auto-sync deploys them" ratio="16/9" >}}
 
 ArgoCD's webhook endpoint is built into `argocd-server` and is not behind
 SSO, so no account is needed. It checks a shared secret instead: set
@@ -78,7 +78,7 @@ argocd:notify:
   allow_failure: true
   variables:
     GIT_STRATEGY: none
-    ARGOCD_WEBHOOK_URL: "https://argocd.internal.example.com/api/webhook"
+    ARGOCD_WEBHOOK_URL: "https://argocd-server.argocd.svc/api/webhook"
   rules:
     - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   script:
@@ -109,8 +109,6 @@ What the lines do:
 - `GIT_STRATEGY: none` skips the clone. The job needs only CI variables.
 - `allow_failure: true` keeps `main` green if ArgoCD is down. The five-minute
   reconcile is still there as a safety net.
-- No `-k` or `--ca-certificate`. Our runner pods mount the internal CA over
-  the system trust store, so `wget` verifies the certificate as is.
 
 The real job also has a `DRY_RUN` switch that prints the payload instead of
 sending it. I left that out.
@@ -159,12 +157,6 @@ matches nothing still gets 200. So the job's green check proves only that
 ArgoCD accepted the token and parsed the JSON. The `argocd-server` log above
 is the real check.
 
-A smaller one: the ingress for ArgoCD had a `limit-whitelist` annotation with
-a few internal ranges, and my plan had a step to add the runner IPs to it. That
-annotation is a rate-limit exemption in ingress-nginx, not an allowlist. The
-runners could already reach the endpoint. The token is what actually
-protects it.
-
 ## What I dropped
 
 The first working version was a 112-line Python script run with `uv`, with
@@ -199,7 +191,6 @@ When it doesn't work, these are the usual causes:
 | Job passes, nothing refreshes | `web_url` or `default_branch` doesn't match | Use `$CI_PROJECT_URL` and `$CI_DEFAULT_BRANCH`, check `touchedHead` in the log |
 | `400 Webhook processing failed` | Token mismatch | The CI variable must equal `webhook.gitlab.secret` |
 | `400 Unknown webhook event` | Missing `X-Gitlab-Event` header | Send `X-Gitlab-Event: Push Hook` |
-| TLS verification error | Runner doesn't trust the internal CA | Mount the CA into the job image's trust store |
 | Job never runs | Not a push to the default branch | Check the `rules:` condition |
 
 ## Conclusion
@@ -219,4 +210,3 @@ When it doesn't work, these are the usual causes:
 - [ArgoCD: manifest-generate-paths annotation](https://argo-cd.readthedocs.io/en/stable/operator-manual/high_availability/#manifest-paths-annotation)
 - [GitLab: push event payload](https://docs.gitlab.com/user/project/integrations/webhook_events/)
 - [GitLab: predefined CI/CD variables](https://docs.gitlab.com/ci/variables/predefined_variables/)
-- [ingress-nginx: rate limiting annotations](https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/annotations/#rate-limiting)
