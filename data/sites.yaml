@@ -29,6 +29,18 @@ sites:
   - course
   categories:
   - Education
+- id: dilum.dev
+  url: https://dilum.dev/
+  description: Personal site of Dilum Sanjaya, a software engineer, with interactive learning apps, AI experiments, demos and articles.
+  topics:
+  - learning
+  - interactive
+  - algorithms
+  - system-design
+  - visualization
+  - react
+  categories:
+  - Education
 - id: samwho.dev
   url: https://samwho.dev/
   description: Sam Rose's interactive visual essays on software topics such as hashing, Bloom filters and memory allocation.
