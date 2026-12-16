@@ -9,6 +9,7 @@ description: >-
   Helm hook job created the roles. This post covers the setup, the lessons,
   and how to drop the job.
 tags: ["clickhouse", "active-directory", "ldap", "chproxy", "power-bi", "kubernetes", "helm"]
+images: ["social.png"]
 ---
 
 **TL;DR:** Our analysts needed Power BI DirectQuery over data lake tables, and

@@ -8,6 +8,7 @@ description: >-
   them: cache hot data, count round trips, respect distance, read
   sequentially and watch the tail.
 tags: ["performance", "latency", "system-design", "cheat-sheet"]
+images: ["social.png"]
 ---
 
 **TL;DR:** An L1 cache hit takes about a nanosecond, a round trip across an

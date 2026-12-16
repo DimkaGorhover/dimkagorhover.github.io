@@ -9,6 +9,7 @@ description: >-
   one application. Since Kubernetes 1.29 (stable in 1.33), matchLabelKeys does
   the same without variables.
 tags: ["spark", "kubernetes", "kyverno", "kyuubi"]
+images: ["social.png"]
 lastmod: 2026-11-26
 ---
 

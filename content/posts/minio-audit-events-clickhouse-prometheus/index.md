@@ -10,6 +10,7 @@ description: >-
   Prometheus counters, and Grafana dashboards answer who uses which data.
   A closing section estimates how much a Parquet archive would save.
 tags: ["minio", "clickhouse", "vector", "prometheus", "audit", "observability"]
+images: ["social.png"]
 ---
 
 **TL;DR:** I could not tell who used which bucket on our MinIO cluster. I

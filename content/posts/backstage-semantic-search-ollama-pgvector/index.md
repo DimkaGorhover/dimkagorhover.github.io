@@ -9,6 +9,7 @@ description: >-
   pgvector, gives AI agents a semantic MCP tool, and fuses the same vectors
   into the search page with reciprocal rank fusion.
 tags: ["backstage", "pgvector", "ollama", "search", "mcp", "roadie"]
+images: ["social.png"]
 ---
 
 **TL;DR:** Backstage keyword search returned nothing for questions, only for

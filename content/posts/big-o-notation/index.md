@@ -8,6 +8,7 @@ description: >-
   hidden nested loops, buy time with memory, keep data sorted, know your
   amortized costs and measure at small n.
 tags: ["performance", "algorithms", "data-structures", "cheat-sheet"]
+images: ["social.png"]
 ---
 
 **TL;DR:** Big O tells you how the work grows when the input grows. At a

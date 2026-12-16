@@ -40,6 +40,13 @@ draft: true          # remove when ready to publish
 Content here. Images go next to index.md and are referenced by filename.
 ```
 
+For a picture in link previews (Telegram, Slack, LinkedIn), export the post's
+main diagram as a 1200x630 PNG (messengers don't show SVG), save it next to
+`index.md` as `social.png` and add `images: ["social.png"]` to the front
+matter. Without it the preview shows the shared `static/social-card.png`.
+Don't name the file `featured`, `cover` or `thumbnail`: the theme would also
+show it in post lists.
+
 ## CV
 
 All CV content lives in [`data/cv.yaml`](data/cv.yaml) — about, contacts,

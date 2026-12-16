@@ -8,6 +8,7 @@ description: >-
   an in-cluster runner sends ArgoCD a minimal GitLab push payload instead, and
   apps sync within seconds.
 tags: ["argocd", "gitlab", "gitops", "kubernetes", "ci"]
+images: ["social.png"]
 ---
 
 **TL;DR:** GitLab.com can't send a webhook to an ArgoCD that only exists on

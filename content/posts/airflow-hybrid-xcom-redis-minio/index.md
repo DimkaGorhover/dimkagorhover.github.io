@@ -8,6 +8,7 @@ description: >-
   XCom backend keeps tiny values in the database, small ones in Redis and
   large ones in MinIO, and stores only a short reference in the XCom table.
 tags: ["airflow", "xcom", "redis", "minio", "python"]
+images: ["social.png"]
 ---
 
 **TL;DR:** Airflow kept every XCom value in Postgres, so 1 GB datasets from ML

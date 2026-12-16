@@ -8,6 +8,7 @@ description: >-
   matching public keys on demand with fnox and an ssh_config Match exec block,
   so a migrated host leaves no key file in ~/.ssh at all.
 tags: ["ssh", "bitwarden", "fnox", "security"]
+images: ["social.png"]
 ---
 
 **TL;DR:** A key file in `~/.ssh` works for anything running as me, vault
