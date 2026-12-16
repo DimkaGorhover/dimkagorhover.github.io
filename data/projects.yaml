@@ -8591,22 +8591,6 @@ projects:
   - Full-Text Search
   language: Go
   archived: true
-- id: OpenEmu/OpenEmu
-  url: https://github.com/OpenEmu/OpenEmu
-  description: 🕹 Retro video game emulation for macOS
-  stars: 17892
-  topics:
-  - openemu
-  - objective-c
-  - macos
-  - emulation
-  - emulator
-  - retrogaming
-  categories:
-  - Games
-  - macOS
-  language: Swift
-  stale: true
 - id: bcicen/ctop
   url: https://github.com/bcicen/ctop
   description: Top-like interface for container metrics
@@ -22330,6 +22314,20 @@ projects:
   categories:
   - Kubernetes
   language: Go
+- id: OpenEmu-Silicon/OpenEmu-Silicon
+  url: https://github.com/OpenEmu-Silicon/OpenEmu-Silicon
+  description: Native ARM64 port of OpenEmu for Apple Silicon MacBooks
+  stars: 628
+  topics:
+  - emulator
+  - macos
+  - retrogaming
+  - gaming
+  - openemu
+  categories:
+  - Games
+  - macOS
+  language: C++
 - id: zapier/kubechecks
   url: https://github.com/zapier/kubechecks
   description: Check your Kubernetes changes before they hit the cluster
