@@ -41,6 +41,19 @@ sites:
   - react
   categories:
   - Education
+- id: rustyard.store
+  url: https://rustyard.store/
+  description: Open-source app store for finding and installing Rust alternatives to common apps on Windows, macOS and Linux.
+  topics:
+  - app-store
+  - alternatives
+  - open-source
+  - package-manager
+  - desktop-app
+  - cli
+  categories:
+  - Rust
+  - Tools
 - id: samwho.dev
   url: https://samwho.dev/
   description: Sam Rose's interactive visual essays on software topics such as hashing, Bloom filters and memory allocation.
