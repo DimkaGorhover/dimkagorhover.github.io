@@ -6,3 +6,12 @@ body {
 .max-w-prose {
   max-width: 100% !important;
 }
+/* Alert shortcode: let the text column shrink, so a long code line scrolls
+   inside its block instead of widening the page. */
+.article-content .flex.rounded-md.shadow > span:last-child {
+  min-width: 0;
+}
+/* /awesome/: descriptions come from GitHub and may hold a URL too long to wrap. */
+.project-category li {
+  overflow-wrap: anywhere;
+}

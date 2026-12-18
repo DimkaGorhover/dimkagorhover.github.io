@@ -42,7 +42,7 @@ calls it feature-complete, and the last release, 1.15.0, came out on
 which still merges fixes: the SSH agent no longer dies when a client
 disconnects during the pinentry prompt, dependencies with RUSTSEC advisories
 are patched, and `rbw edit` no longer corrupts items that have their own
-encryption key. See [Installing rbw](#installing-rbw) for how I install it.
+encryption key. See [Installing rbw](/posts/ssh-keys-from-bitwarden/#installing-rbw) for how I install it.
 {{< /alert >}}
 
 The public halves stayed behind. Every host in my `~/.ssh/config` still had an
