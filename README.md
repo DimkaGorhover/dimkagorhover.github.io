@@ -33,6 +33,7 @@ content/posts/my-post/
 ---
 title: "My Post"
 date: 2026-08-03
+description: "One or two sentences for the search results and link previews."
 tags: ["java"]
 draft: true          # remove when ready to publish
 ---
@@ -108,8 +109,19 @@ No deploy branch, no manual steps.
 
 ## Testing locally
 
-`mise run serve` for a live preview. For automated verification there is a
-Claude Code skill at `.claude/skills/test-site/` that builds the site and
-drives it in a headless browser
-([agent-browser](https://github.com/vercel-labs/agent-browser)) — in a
-Claude Code session, ask it to "test the site".
+`mise run serve` for a live preview. Run the regression test after every
+change:
+
+```
+uv run scripts/check_site.py
+```
+
+It builds the site with drafts and checks every page in a headless browser
+([agent-browser](https://github.com/vercel-labs/agent-browser)) at phone,
+tablet and laptop widths: no page scrolls sideways, no content is missing, images and diagrams load,
+links work, and the post list, home page, RSS, search and tags match the front
+matter of each post. It runs locally only, not in GitHub Actions.
+
+What a script can't judge, such as a confusing diagram, is covered by the
+Claude Code skill at `.claude/skills/test-site/`: it runs the script and then
+reviews screenshots. In a Claude Code session, ask it to "test the site".
