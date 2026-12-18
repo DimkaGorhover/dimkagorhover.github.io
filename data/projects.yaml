@@ -23005,6 +23005,23 @@ projects:
   - Other Stars
   language: Java
   stale: true
+- id: jdx/arbitre
+  url: https://github.com/jdx/arbitre
+  description: Lint, fix and run GitHub Actions workflows before you push.
+  stars: 425
+  topics:
+  - github-actions
+  - ci
+  - linter
+  - static-analysis
+  - security
+  - cli
+  categories:
+  - Security
+  - Tools
+  language: Rust
+  generated:
+  - topics
 - id: gliderlabs/sigil
   url: https://github.com/gliderlabs/sigil
   description: Standalone string interpolator and template processor
