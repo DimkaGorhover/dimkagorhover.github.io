@@ -876,6 +876,21 @@ projects:
   categories:
   - Other Stars
   language: Rust
+- id: godotengine/godot
+  url: https://github.com/godotengine/godot
+  description: Godot Engine – Multi-platform 2D and 3D game engine
+  stars: 122405
+  topics:
+  - game-engine
+  - godot
+  - godotengine
+  - open-source
+  - multi-platform
+  - gamedev
+  - game-development
+  categories:
+  - Games
+  language: C++
 - id: thedotmack/claude-mem
   url: https://github.com/thedotmack/claude-mem
   description: Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More
@@ -8227,6 +8242,23 @@ projects:
   - Tools
   language: Go
   stale: true
+- id: Orange-OpenSource/hurl
+  url: https://github.com/Orange-OpenSource/hurl
+  description: Hurl, run and test HTTP requests with plain text.
+  stars: 19465
+  topics:
+  - curl
+  - http
+  - testing-tools
+  - cli
+  - integration-testing
+  - http-client
+  - api-testing
+  - testing
+  categories:
+  - Tools
+  - Rust
+  language: Rust
 - id: nexu-io/openmotion
   url: https://github.com/nexu-io/openmotion
   description: The open-source Claude Motion & CapCut alternative. Turn a reference video into editable motion graphics with your brand kit. Export MP4s for YouTube, YouTube Shorts, Instagram Reels, and TikTok. A full-stack agentic video studio with 300+ Motion.md guides and support for 22 agents, including Claude Code, Codex, DSH, and WorkBuddy.
@@ -24348,6 +24380,23 @@ projects:
   categories:
   - macOS
   language: Python
+- id: virtyaluk/revolut_coding
+  url: https://github.com/virtyaluk/revolut_coding
+  description: Revolut Live Coding Questions
+  stars: 143
+  topics:
+  - python
+  - sql
+  - system-design
+  - interview-preparation
+  - load-balancer
+  - url-shortener
+  categories:
+  - LeetCode
+  language: Python
+  stale: true
+  generated:
+  - topics
 - id: druzsan/justetf-scraping
   url: https://github.com/druzsan/justetf-scraping
   description: Scraping the justETF
