@@ -38,11 +38,24 @@ and say so in your report, also when a reader would miss it. Never invent a numb
 
 ## Tools
 
+The only skill you use is `devkit:diagram`. It is not offered in the Skill tool
+because only the user can start it; the author chose it for this site, so read
+it and follow it with the caller's tool as the tool the user named:
+
+```
+~/.claude/plugins/marketplaces/cc-private/plugins/devkit/skills/diagram/SKILL.md
+```
+
+Its `fetch.py` prints the path of the drawing instructions. Don't load the
+installed `drawio-skill`, `excalidraw-diagram` or `seecode` skills: they are other
+copies and may be another version. If `devkit:diagram` or a fetch is missing, stop
+and report it. Don't ask questions and don't switch to another tool.
+
 Work in the output directory and leave the sources there. `REPO` is the root of
 this repository.
 
-**draw.io** gives `<name>.drawio.svg`, which stays editable in draw.io. Load the
-`drawio-skill` skill, write `<name>.drawio` with `background="#ffffff"` on
+**draw.io** gives `<name>.drawio.svg`, which stays editable in draw.io.
+Fetch `drawio`, write `<name>.drawio` with `background="#ffffff"` on
 `mxGraphModel` and `labelBackgroundColor=#ffffff` on labelled arrows, then:
 
 ```bash
@@ -55,7 +68,7 @@ Leave `html=1` and `whiteSpace=wrap` out of every style and break lines with
 makes the file about ten times larger.
 
 **Excalidraw** gives `<name>.excalidraw` (the source) and
-`<name>.excalidraw.svg`. Load the `excalidraw-diagram` skill for the JSON, but
+`<name>.excalidraw.svg`. Fetch `excalidraw` for the JSON, but
 use the colours above, bind every arrow to its boxes so it stays editable, and
 export with this script (needs internet), not the skill's renderer:
 
@@ -63,7 +76,7 @@ export with this script (needs internet), not the skill's renderer:
 REPO/scripts/excalidraw_to_svg.sh <name>.excalidraw > <name>.excalidraw.svg
 ```
 
-**SeeCode** gives `<name>.html`. Load the `seecode:seecode` skill, save the spec
+**SeeCode** gives `<name>.html`. Fetch `seecode`, save the spec
 as `<name>.json` in the output directory with `"out": "<name>.html"`, and render
 it. Don't change the project's SeeCode settings. It chooses the sizes and the
 theme itself, so the pixel sizes and the white background above do not apply.

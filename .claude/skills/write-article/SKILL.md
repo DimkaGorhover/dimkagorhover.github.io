@@ -62,6 +62,11 @@ about 70 characters at most, no clickbait.
 
 ## Process
 
+The only skill this process uses is `devkit:diagram`, through the
+`diagram-drawer` agent. Don't load another writing, diagram or review skill. The one
+exception is the project's own `test-site`, which `CLAUDE.md` requires after
+every content change.
+
 1. **Read the sources.** The notes, the real file in the other repo, and one
    existing post for voice. Read `data/cv.yaml` for the Background.
 2. **Check the facts before writing.** See the checklist below.
@@ -76,7 +81,8 @@ about 70 characters at most, no clickbait.
      API, the new one, or both)
    - the list of redactions, so the author can confirm nothing internal is
      left
-5. **Write the draft**, then run the `humanizer` rules over the prose.
+5. **Write the draft**, then read it once more against "Style the author asked
+   for" and cut what sounds generated.
 6. **Draw the diagrams**, see "Diagrams" below.
 7. **Verify** with the `test-site` skill, including its visual review of the
    post. In a fresh worktree the theme is missing and every shortcode fails:
@@ -188,12 +194,14 @@ Each of these was a real error in a past draft.
 ## Style the author asked for
 
 - First person, plain sentences, no em dashes.
+- No "not X but Y" contrasts, staged openers, one-line closers, lists of three
+  for rhythm, sales words or inflated claims.
 - Bold a few phrases that carry the point of a section (a figure, the root
   cause, the main benefit). About one per section, none in headings.
 - Say what was tried first, even when it failed.
 - Stay on the post's topic. When a paragraph starts teaching how the
   underlying platform works, cut it to two sentences and link the official
   docs.
-- Images get alt text. Notes and warnings go in `{{< alert >}}`. Keep code
-  blocks and `#anchor` links out of an alert: the code makes the page scroll
-  sideways and the link points at the home page.
+- Images get alt text. Notes and warnings go in `{{< alert >}}`.
+  In an alert, write a link to a section of the same post with its full path,
+  `/posts/<slug>/#section`: a bare `#section` points at the home page there.
