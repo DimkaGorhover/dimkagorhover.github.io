@@ -16467,6 +16467,17 @@ projects:
   categories:
   - Other Stars
   language: Java
+- id: sbarex/QLMarkdown
+  url: https://github.com/sbarex/QLMarkdown
+  description: macOS Quick Look extension for Markdown files.
+  stars: 3845
+  topics:
+  - quicklook-extension
+  - quicklook-plugin
+  - markdown-viewer
+  categories:
+  - macOS
+  language: C++
 - id: akuity/kargo
   url: https://github.com/akuity/kargo
   description: Application lifecycle orchestration
