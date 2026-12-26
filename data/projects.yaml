@@ -3756,7 +3756,7 @@ projects:
   language: C++
 - id: GyulyVGC/sniffnet
   url: https://github.com/GyulyVGC/sniffnet
-  description: Comfortably monitor your network traffic 🕵️♂️
+  description: Comfortably monitor your network traffic 🕵️‍♂️
   stars: 44045
   topics:
   - networking
@@ -3946,7 +3946,7 @@ projects:
   language: JavaScript
 - id: soxoj/maigret
   url: https://github.com/soxoj/maigret
-  description: 🕵️♂️ Collect a dossier on a person by username from 6K websites
+  description: 🕵️‍♂️ Collect a dossier on a person by username from 6K websites
   stars: 42075
   topics:
   - osint
@@ -5049,7 +5049,7 @@ projects:
   - Education
 - id: lissy93/web-check
   url: https://github.com/lissy93/web-check
-  description: 🕵️♂️ All-in-one OSINT tool for analysing any website
+  description: 🕵️‍♂️ All-in-one OSINT tool for analysing any website
   stars: 35860
   topics:
   - osint
@@ -7466,7 +7466,7 @@ projects:
   language: Go
 - id: ratatui/ratatui
   url: https://github.com/ratatui/ratatui
-  description: A Rust crate for cooking up terminal user interfaces (TUIs) 👨🍳🐀 https://ratatui.rs
+  description: A Rust crate for cooking up terminal user interfaces (TUIs) 👨‍🍳🐀 https://ratatui.rs
   stars: 23691
   topics:
   - rust
@@ -16279,7 +16279,7 @@ projects:
   language: Go
 - id: samber/cc-skills-golang
   url: https://github.com/samber/cc-skills-golang
-  description: 🧑🎨 A collection of Golang agentic skills that works
+  description: 🧑‍🎨 A collection of Golang agentic skills that works
   stars: 4176
   topics:
   - agent
@@ -16676,7 +16676,7 @@ projects:
   language: Python
 - id: charmbracelet/glamour
   url: https://github.com/charmbracelet/glamour
-  description: Stylesheet-based markdown rendering for your CLI apps 💇🏻♀️
+  description: Stylesheet-based markdown rendering for your CLI apps 💇🏻‍♀️
   stars: 3779
   topics:
   - markdown
@@ -23458,7 +23458,7 @@ projects:
   stale: true
 - id: samber/cc-skills
   url: https://github.com/samber/cc-skills
-  description: 🧑🎨 A collection of agentic skills that works
+  description: 🧑‍🎨 A collection of agentic skills that works
   stars: 387
   topics:
   - agent
