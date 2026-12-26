@@ -7377,6 +7377,27 @@ projects:
   categories:
   - Kubernetes
   language: Go
+- id: BitterSecurity/Decepticon
+  url: https://github.com/BitterSecurity/Decepticon
+  description: Autonomous Hacking Agent for Red Team
+  stars: 24068
+  topics:
+  - agent
+  - ai
+  - cybersecurity
+  - hacking
+  - langchain
+  - langgraph
+  - llm
+  - generative-ai
+  - pentesting
+  - pentest
+  - ai-penetration-testing
+  - autonomous-exploit-testing
+  - aof
+  categories:
+  - Security
+  language: Python
 - id: JanDeDobbeleer/oh-my-posh
   url: https://github.com/JanDeDobbeleer/oh-my-posh
   description: The most customisable and low-latency cross platform/shell prompt renderer
@@ -7443,6 +7464,21 @@ projects:
   - Go
   - Tools
   language: Go
+- id: ratatui/ratatui
+  url: https://github.com/ratatui/ratatui
+  description: A Rust crate for cooking up terminal user interfaces (TUIs) 👨🍳🐀 https://ratatui.rs
+  stars: 23691
+  topics:
+  - rust
+  - terminal
+  - tui
+  - cli
+  - widgets
+  - ratatui
+  - terminal-user-interface
+  categories:
+  - Rust
+  language: Rust
 - id: saleor/saleor
   url: https://github.com/saleor/saleor
   description: 'Saleor Core: the high performance, composable, headless commerce API.'
@@ -10734,6 +10770,20 @@ projects:
   - Kafka
   language: Java
   stale: true
+- id: anomalyco/blood
+  url: https://github.com/anomalyco/blood
+  description: A stupidly fast language for building anything.
+  stars: 12334
+  topics:
+  - blood
+  - cli
+  - compiler
+  - programming-language
+  - refinement-types
+  - systems-programming
+  categories:
+  - Other Stars
+  language: C
 - id: crossplane/crossplane
   url: https://github.com/crossplane/crossplane
   description: The Cloud Native Control Plane
@@ -16679,6 +16729,29 @@ projects:
   categories:
   - AI · Skill Collections
   language: Shell
+- id: onecli/onecli
+  url: https://github.com/onecli/onecli
+  description: OneCLI is an open-source vault for the keys your AI agents use.
+  stars: 3728
+  topics:
+  - ai-agents
+  - rust
+  - secret-management
+  - cli
+  - nodejs
+  - postgres
+  - security
+  - security-tools
+  - vault
+  - mcp
+  - agent-security
+  - ai-agent-security
+  - claude-code
+  - credential-management
+  - secrets-management
+  categories:
+  - Security
+  language: TypeScript
 - id: doitintl/kube-no-trouble
   url: https://github.com/doitintl/kube-no-trouble
   description: Easily check your clusters for use of deprecated APIs
@@ -17032,6 +17105,21 @@ projects:
   categories:
   - Other Stars
   language: Rust
+- id: FairwindsOps/polaris
+  url: https://github.com/FairwindsOps/polaris
+  description: Validation of best practices in your Kubernetes clusters
+  stars: 3408
+  topics:
+  - kubernetes
+  - audit
+  - best-practices
+  - cluster
+  - dashboard
+  - fairwinds-official
+  categories:
+  - Kubernetes
+  - Go
+  language: Go
 - id: dragonflyoss/dragonfly
   url: https://github.com/dragonflyoss/dragonfly
   description: Delivers efficient, stable, and secure data distribution and acceleration powered by P2P technology, with an optional content‑addressable filesystem that accelerates OCI container launch.
@@ -18586,6 +18674,36 @@ projects:
   categories:
   - Kubernetes
   language: Go
+- id: vladkens/macmon
+  url: https://github.com/vladkens/macmon
+  description: 🦀🌡️ Real-time system monitor for Apple Silicon Macs. No sudo. TUI, JSON/Prometheus metrics server, and Rust library.
+  stars: 2282
+  topics:
+  - apple-silicon
+  - cli
+  - cpu
+  - cpu-monitoring
+  - gpu
+  - gpu-monitoring
+  - macos
+  - monitoring
+  - ratatui
+  - rust
+  - tui
+  - m1
+  - grafana
+  - m2
+  - m3
+  - m4
+  - m5
+  - prometheus
+  - rust-library
+  - system-monitor
+  categories:
+  - macOS
+  - Metrics & Observability
+  - Rust
+  language: Rust
 - id: salesforce/TransmogrifAI
   url: https://github.com/salesforce/TransmogrifAI
   description: TransmogrifAI (pronounced trăns-mŏgˈrə-fī) is an AutoML library for building modular, reusable, strongly typed machine learning workflows on Apache Spark with minimal hand-tuning
@@ -18697,6 +18815,24 @@ projects:
   categories:
   - Kubernetes
   language: Go Template
+- id: lusingander/serie
+  url: https://github.com/lusingander/serie
+  description: A rich git commit graph in your terminal, like magic 📚
+  stars: 2247
+  topics:
+  - cli
+  - git
+  - git-graph
+  - git-log
+  - ratatui
+  - terminal
+  - tui
+  - git-tools
+  - git-client
+  categories:
+  - Tools
+  - Rust
+  language: Rust
 - id: livegrep/livegrep
   url: https://github.com/livegrep/livegrep
   description: Interactively grep source code. Source for http://livegrep.com/
@@ -19438,6 +19574,22 @@ projects:
   categories:
   - Kubernetes
   language: Go
+- id: anomalyco/darkline
+  url: https://github.com/anomalyco/darkline
+  description: 'Darkline: a free, native PDF reader and editor'
+  stars: 1831
+  topics:
+  - pdf
+  - cli
+  - mcp
+  - desktop-app
+  - local-first
+  categories:
+  - Tools
+  - Rust
+  language: Rust
+  generated:
+  - topics
 - id: dakrone/clj-http
   url: https://github.com/dakrone/clj-http
   description: An idiomatic clojure http client wrapping the apache client. Officially supported version.
@@ -20138,6 +20290,34 @@ projects:
   categories:
   - Other Stars
   language: Shell
+- id: nimbra-mail/desktop
+  url: https://github.com/nimbra-mail/desktop
+  description: Blazing fast mail. No bloat. A native email client written in Rust.
+  stars: 1524
+  topics:
+  - desktop-app
+  - email
+  - email-client
+  - gmail
+  - gpui
+  - imap
+  - jmap
+  - keyboard-shortcuts
+  - macos
+  - macos-app
+  - mail-client
+  - microsoft-365
+  - native-app
+  - outlook
+  - privacy
+  - productivity
+  - rust
+  - a11y
+  - accessibility
+  categories:
+  - macOS
+  - Rust
+  language: Rust
 - id: better-auth/better-icons
   url: https://github.com/better-auth/better-icons
   description: Skill and MCP server for searching and retrieving icons
@@ -20488,6 +20668,35 @@ projects:
   categories:
   - Go
   language: Go
+- id: erkamyaman/safe-anything
+  url: https://github.com/erkamyaman/safe-anything
+  description: 'Find the holes before someone else does. A security reviewer for your code and your AI agent: 110 rules · 9 languages · 15 lockfile formats · MCP server, Claude Code plugin and GitHub Action. 100% Rust.'
+  stars: 1375
+  topics:
+  - ai-agents
+  - claude-code
+  - codex
+  - cursor
+  - devsecops
+  - mcp
+  - osv
+  - owasp
+  - rust
+  - sast
+  - secret-scanning
+  - secrets
+  - security
+  - security-scanner
+  - vulnerability-scanner
+  - sql-injection
+  - vulnerability
+  - xss
+  - claude-code-plugin
+  - rea
+  categories:
+  - Security
+  - Rust
+  language: Rust
 - id: kubenetworks/kubevpn
   url: https://github.com/kubenetworks/kubevpn
   description: 'KubeVPN offers a Cloud Native Dev Environment that connects to kubernetes cluster network. '
@@ -20879,6 +21088,22 @@ projects:
   categories:
   - Go
   language: Go
+- id: Bhaviktutorials/shark
+  url: https://github.com/Bhaviktutorials/shark
+  description: Future Of Phishing With less delay
+  stars: 1201
+  topics:
+  - phishing
+  - installation-shark
+  - shark
+  - termux
+  - tutorials
+  - youtube
+  - kali-linux
+  categories:
+  - Security
+  language: Shell
+  stale: true
 - id: adobe/S3Mock
   url: https://github.com/adobe/S3Mock
   description: A mock implementation of the AWS S3 API startable as Docker image, TestContainer, JUnit Jupiter extension or TestNG listener
@@ -21696,6 +21921,30 @@ projects:
   categories:
   - Docker
   language: Shell
+- id: yetmike/awesome-kubestronaut
+  url: https://github.com/yetmike/awesome-kubestronaut
+  description: Awesome Kubestronaut. Resources to prepare for CKA, CKAD, CKS, KCNA, KCSA, PCA, ICA, CNPE, CNPA, CGOA, CAPA, KCA, BCA, OTCA, CCA
+  stars: 886
+  topics:
+  - cka
+  - cks
+  - kcna
+  - kcsa
+  - kubestronaut
+  - bca
+  - capa
+  - cca
+  - cgoa
+  - ica
+  - kca
+  - otca
+  - pca
+  - cnpa
+  - cnpe
+  categories:
+  - Awesome Lists
+  - Kubernetes
+  - Education
 - id: grafana/gcx
   url: https://github.com/grafana/gcx
   description: A CLI for managing Grafana and Grafana Cloud resources. Optimized for agentic usage.
@@ -23128,6 +23377,35 @@ projects:
   categories:
   - Other Stars
   stale: true
+- id: ClickHouse/loom
+  url: https://github.com/ClickHouse/loom
+  description: 'The context plane for coding agents: memory, code and docs linked on one self-hosted server. Lessons follow your code and get flagged when it changes.'
+  stars: 401
+  topics:
+  - agent-memory
+  - code-search
+  - knowledge-base
+  - code-intelligence
+  - claude-code
+  - codex
+  - long-term-memory
+  - document-search
+  - multi-agent
+  - self-hosted
+  - claude-code-plugin
+  - codex-plugin
+  - clickhouse
+  - gemini-cli-extension
+  - mcp-server
+  - agentic-memory
+  - ai-memory
+  - coding-agents
+  - context-engineering
+  - mcp
+  categories:
+  - AI · Memory, Context & RAG
+  - ClickHouse
+  language: Python
 - id: leeguooooo/claude-code-usage-bar
   url: https://github.com/leeguooooo/claude-code-usage-bar
   description: 'Lightweight Claude Code statusLine: 5h/7d rate-limit usage, reset countdowns, model + context window, prompt-cache age — one line, 3 styles × 9 themes, daemon fast-mode'
@@ -23503,6 +23781,32 @@ projects:
   - Go
   - Kubernetes
   language: Go
+- id: sidwebworks/nit
+  url: https://github.com/sidwebworks/nit
+  description: 'Code review for power users: go to definition and search across the repository in any pull request, from the keyboard. Runs on your computer.'
+  stars: 315
+  topics:
+  - cli
+  - code-review
+  - git
+  - fff
+  - pierre-computer-company
+  - tree-sitter
+  - ai-code-review
+  - code-navigation
+  - developer-tools
+  - github
+  - go-to-definition
+  - keyboard-shortcuts
+  - linux
+  - macos
+  - mcp
+  - pull-requests
+  - rust
+  categories:
+  - Tools
+  - Rust
+  language: Rust
 - id: polyfloyd/go-errorlint
   url: https://github.com/polyfloyd/go-errorlint
   description: Moved to https://codeberg.org/polyfloyd/go-errorlint
@@ -23570,6 +23874,23 @@ projects:
   language: Groovy
   archived: true
   stale: true
+- id: alibaba/open-guardrail
+  url: https://github.com/alibaba/open-guardrail
+  description: Don't just filter what AI agents say — gate what they do. Deterministic, evidence-based action guardrails for AI agents & production workflows.
+  stars: 291
+  topics:
+  - agent
+  - agent-safety
+  - ai-agents
+  - ai-security
+  - ci-cd
+  - harness
+  - guardrails
+  categories:
+  - AI · Agent Frameworks & Orchestration
+  - Security
+  - Go
+  language: Go
 - id: WilliamJudge94/oh-my-opencode-dashboard
   url: https://github.com/WilliamJudge94/oh-my-opencode-dashboard
   description: A simple dashboard to track OpenCode + Oh-My-Opencode agents
@@ -24092,6 +24413,19 @@ projects:
   categories:
   - Go
   language: Assembly
+- id: AgentlyLabs/OpenFactory
+  url: https://github.com/AgentlyLabs/OpenFactory
+  description: 'The open standard for AI factories: six building blocks for work that agents do and people decide on. Starts with software: sets up your software factory, tests it and shows how it runs.'
+  stars: 196
+  topics:
+  - agents-md
+  - claude-code
+  - codex
+  - coding-agents
+  - software-factory
+  categories:
+  - AI · Agent Frameworks & Orchestration
+  language: JavaScript
 - id: joshrotenberg/adrs
   url: https://github.com/joshrotenberg/adrs
   description: Architectural Decision Record tool in Rust
@@ -24223,6 +24557,20 @@ projects:
   categories:
   - AI · Agent Plugins & Extensions
   language: TypeScript
+- id: benjilx/cli-kit
+  url: https://github.com/benjilx/cli-kit
+  description: UI and UX assets for the terminal
+  stars: 176
+  topics:
+  - cli
+  - loading
+  - nodejs
+  - progress-bar
+  - spinner
+  - terminal
+  categories:
+  - Tools
+  language: Python
 - id: DaspawnW/vault-crd
   url: https://github.com/DaspawnW/vault-crd
   description: Vault CRD for sharing Vault Secrets with Kubernetes
@@ -24616,6 +24964,24 @@ projects:
   categories:
   - Go
   language: Go
+- id: followcat/hc-tui
+  url: https://github.com/followcat/hc-tui
+  description: 'A terminal UI for herdr-core (hc): sidebar with live agent status, tabs, splits, herdr-style keys, local or over SSH. Unofficial.'
+  stars: 117
+  topics:
+  - ai-agents
+  - coding-agents
+  - herdr
+  - ratatui
+  - rust
+  - ssh
+  - terminal
+  - terminal-ui
+  - tui
+  categories:
+  - Tools
+  - Rust
+  language: Rust
 - id: John-Rood/claude-proxy
   url: https://github.com/John-Rood/claude-proxy
   description: Lightweight proxy that routes Anthropic API billing through Claude Code subscriptions. Zero dependencies, ~150 lines.
@@ -24704,6 +25070,22 @@ projects:
   - AI · Agent Frameworks & Orchestration
   - AI · Coding Agents
   language: Rust
+- id: theoephraim/sshush
+  url: https://github.com/theoephraim/sshush
+  description: manage ssh keys behind biometric unlock (secure enclave) and smart session logic
+  stars: 92
+  topics:
+  - ssh-agent
+  - ssh
+  - touch-id
+  - swift
+  categories:
+  - Security
+  - macOS
+  - Rust
+  language: Rust
+  generated:
+  - topics
 - id: bakdata/fluent-kafka-streams-tests
   url: https://github.com/bakdata/fluent-kafka-streams-tests
   description: Fluent Kafka Streams Test with Java
@@ -24844,6 +25226,41 @@ projects:
   categories:
   - Kubernetes
   language: Go
+- id: kubewarden/sbomscanner
+  url: https://github.com/kubewarden/sbomscanner
+  description: A SBOM-centric security scanner.
+  stars: 65
+  topics:
+  - kubernetes
+  - kubernetes-security
+  - sbom
+  - sbom-generator
+  - sbom-tool
+  - security
+  - vulnerability-assessment
+  - vulnerability-detection
+  - vulnerability-scanner
+  - vulnerability-scanning
+  categories:
+  - Kubernetes
+  - Security
+  - Go
+  language: Go
+- id: vincentkoc/blood-anything
+  url: https://github.com/vincentkoc/blood-anything
+  description: 🩸 Port one function at a time to Blood. Record the original, compile the port, and catch behavior changes before switching.
+  stars: 65
+  topics:
+  - cli
+  - developer-tools
+  - code-migration
+  - code-generation
+  - testing
+  categories:
+  - Other Stars
+  language: JavaScript
+  generated:
+  - topics
 - id: kwon37xi/freemarker-template-inheritance
   url: https://github.com/kwon37xi/freemarker-template-inheritance
   description: Freemarker layout with template inheritance directives.
@@ -24868,6 +25285,28 @@ projects:
   categories:
   - Other Stars
   language: JavaScript
+- id: frust-rs/frust
+  url: https://github.com/frust-rs/frust
+  description: Frust — a Rust-native, mobile-first declarative UI framework
+  stars: 58
+  topics:
+  - gui
+  - mobile
+  - rust
+  - ui
+  - wgpu
+  - android
+  - android-app
+  - android-application
+  - android-development
+  - flutter
+  - ios
+  - ios-app
+  - ios-development
+  categories:
+  - Rust
+  - Frontend
+  language: Rust
 - id: takari/takari-smart-builder
   url: https://github.com/takari/takari-smart-builder
   stars: 54
@@ -24953,6 +25392,17 @@ projects:
   categories:
   - Cloud
   language: Rust
+- id: onmyway133/Freepass
+  url: https://github.com/onmyway133/Freepass
+  description: Open-source password and credential manager for macOS, stored in iCloud Keychain
+  stars: 46
+  topics:
+  - password-generator
+  - password-manager
+  categories:
+  - macOS
+  - Privacy
+  language: Swift
 - id: jimmylee/www-react-postgres
   url: https://github.com/jimmylee/www-react-postgres
   description: '[2022] [OUTDATED] A template for React, Postgres and various Web3 integrations.'
