@@ -183,9 +183,9 @@ Each of these was a real error in a past draft.
   annotations, defaults, and every setting outside the post's topic.
 - Do not add a setting back to explain it. If the author removes a line in
   review, remove its explanation too.
-- Write short lists and selectors in flow style to save lines:
-  `- {key: spark-role, operator: In, values: [driver, executor]}`,
-  `kinds: [Pod]`.
+- In YAML, write every list or object with more than one item in block style.
+  Only one-item values may stay inline: `kinds: [Pod]`,
+  `metadata: {name: web}`.
 - Say in one sentence what was left out of the real file.
 - State once which versions the snippet ran on ("Spark 3.5, Kyverno 1.12,
   Kubernetes 1.30").
