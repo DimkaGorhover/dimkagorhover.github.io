@@ -25870,6 +25870,22 @@ projects:
   language: Go
   generated:
   - topics
+- id: DimkaGorhover/cc-statusline
+  url: https://github.com/DimkaGorhover/cc-statusline
+  description: A two-line Claude Code status line in one Python file, with no dependencies.
+  stars: 1
+  topics:
+  - claude-code
+  - cli
+  - developer-tools
+  - git
+  - python
+  - statusline
+  - terminal
+  categories:
+  - AI · Agent Plugins & Extensions
+  - Python
+  language: Python
 - id: DimkaGorhover/leetcode-go
   url: https://github.com/DimkaGorhover/leetcode-go
   stars: 1
@@ -25905,6 +25921,54 @@ projects:
   - LeetCode
   language: Python
   stale: true
+- id: DimkaGorhover/agent-skills
+  url: https://github.com/DimkaGorhover/agent-skills
+  description: Personal collection of agent skills for Claude Code and other AI coding agents, covering DevOps, Go and Python tasks.
+  stars: 0
+  topics:
+  - agent-skills
+  - claude-code
+  - ai-agents
+  - devops
+  categories:
+  - AI · Skill Collections
+  language: Python
+  archived: true
+  generated:
+  - description
+  - topics
+- id: DimkaGorhover/backstage-backend-module-semantic
+  url: https://github.com/DimkaGorhover/backstage-backend-module-semantic
+  description: 'Backstage search backend module: semantic (pgvector + Ollama) and hybrid search, with an MCP action'
+  stars: 0
+  topics:
+  - backstage
+  - semantic-search
+  - pgvector
+  - ollama
+  - mcp
+  categories:
+  - AI · Memory, Context & RAG
+  - Full-Text Search
+  language: TypeScript
+  generated:
+  - topics
+- id: DimkaGorhover/pre-commit-hooks
+  url: https://github.com/DimkaGorhover/pre-commit-hooks
+  description: Git hooks for prek and pre-commit that check symlinks, agent file token budgets, Backstage catalogs, YAML and Markdown.
+  stars: 0
+  topics:
+  - pre-commit
+  - git-hooks
+  - developer-tools
+  - python
+  - ai-agents
+  categories:
+  - Tools
+  language: Python
+  generated:
+  - description
+  - topics
 - id: torreirow/rbw
   url: https://github.com/torreirow/rbw
   description: unofficial bitwarden cli
